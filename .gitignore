@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+private/
+out/
+.pdf-build/
+*.pdf
+.DS_Store

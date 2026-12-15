@@ -1,0 +1,33 @@
+---
+import { execFileSync } from 'node:child_process';
+
+let buildSha = process.env.GITHUB_SHA;
+if (!buildSha) {
+  try {
+    buildSha = execFileSync('git', ['rev-parse', 'HEAD'], {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim();
+  } catch {
+    buildSha = 'local';
+  }
+}
+
+const portfolioUrl = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="build-sha" content={buildSha} />
+    <title>포트폴리오</title>
+  </head>
+  <body>
+    <nav>
+      <a href={portfolioUrl}>포트폴리오</a>
+      <a href="https://isle-blu.github.io/">블로그</a>
+    </nav>
+    <slot />
+  </body>
+</html>
