@@ -3,8 +3,8 @@ order: 2
 title: Test Moa
 repo: https://github.com/likelion-backendschool-9th/test-moa
 cover:
-  image: /portfolio/images/placeholder.svg
-  imageAlt: Test Moa 메인 이미지 자리표시
+  image: /portfolio/images/test-moa/home-mockup.webp
+  imageAlt: 테스트 둘러보기 버튼과 보상이 표시된 테스트 카드 목록이 있는 Test Moa 홈 화면
   summary: 개발자·테스터 연결 피드백 플랫폼
   period: 2026-10 - 2026-11
   team: 5인
@@ -25,8 +25,8 @@ architecture:
       points: [선택 근거는 6단계에서 작성, 비교한 대안은 6단계에서 작성]
     - title: 기술 C를 고른 이유
       points: [선택 근거는 6단계에서 작성, 비교한 대안은 6단계에서 작성]
-  diagram: /portfolio/images/placeholder.svg
-  erd: /portfolio/images/placeholder.svg
+  diagram: /portfolio/diagrams/test-moa-architecture.svg
+  erd: /portfolio/diagrams/test-moa-erd.svg
 features:
   - title: SSE 실시간 채팅
     points:

@@ -1,0 +1,65 @@
+erDiagram
+    direction LR
+    CHAT_MESSAGE {
+        Long id PK
+        ChatRoom room FK
+        ChatParticipant sender FK
+    }
+    CHAT_PARTICIPANT {
+        Long id PK
+        ChatRoom room FK
+        User user FK
+    }
+    CHAT_ROOM {
+        Long id PK
+        Recruitment recruitment FK
+        Register register FK
+    }
+    CREDIT_LEDGER {
+        Long id PK
+        CreditWallet creditWallet FK
+    }
+    CREDIT_WALLET {
+        Long id PK
+        User user FK
+    }
+    FEEDBACK {
+        Long id PK
+        Register register FK
+        TestItem testItem FK
+    }
+    PROJECT {
+        Long id PK
+        User user FK
+    }
+    RECRUITMENT {
+        Long id PK
+        Project project FK
+    }
+    REGISTER {
+        Long id PK
+        Recruitment recruitment FK
+        User user FK
+    }
+    TEST_ITEM {
+        Long id PK
+        Recruitment recruitment FK
+    }
+    USER {
+        Long id PK
+    }
+    CHAT_ROOM ||--o{ CHAT_MESSAGE : "room"
+    CHAT_PARTICIPANT ||--o{ CHAT_MESSAGE : "sender"
+    CHAT_ROOM ||--o{ CHAT_PARTICIPANT : "room"
+    USER ||--o{ CHAT_PARTICIPANT : "user"
+    RECRUITMENT ||--o{ CHAT_ROOM : "recruitment"
+    CHAT_ROOM ||--|| REGISTER : "register"
+    CREDIT_WALLET ||--o{ CREDIT_LEDGER : "creditWallet"
+    CREDIT_WALLET ||--|| USER : "user"
+    REGISTER ||--o{ FEEDBACK : "register"
+    TEST_ITEM ||--o{ FEEDBACK : "testItem"
+    USER ||--o{ PROJECT : "user"
+    PROJECT ||--o{ RECRUITMENT : "project"
+    RECRUITMENT ||--o{ REGISTER : "recruitment"
+    USER ||--o{ REGISTER : "user"
+    RECRUITMENT ||--o{ TEST_ITEM : "recruitment"

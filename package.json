@@ -7,12 +7,20 @@
     "build": "astro build",
     "preview": "astro preview",
     "test": "node --test 'tests/**/*.test.mjs'",
-    "check:placeholders": "node scripts/check-placeholders.mjs"
+    "check:placeholders": "node scripts/check-placeholders.mjs",
+    "images": "node scripts/import-images.mjs",
+    "erd": "npm run erd:showmoa && npm run erd:test-moa && npm run erd:pawmento",
+    "erd:showmoa": "node scripts/extract-erd.mjs \"${PORTFOLIO_SOURCE_ROOT:-../..}/career/sources/showmoa-backend\" diagrams/showmoa-erd.mmd --keys-only",
+    "erd:test-moa": "node scripts/extract-erd.mjs \"${PORTFOLIO_SOURCE_ROOT:-../..}/career/sources/test-moa\" diagrams/test-moa-erd.mmd --include User,Project,Recruitment,Register,TestItem,Feedback,CreditLedger,CreditWallet,ChatRoom,ChatParticipant,ChatMessage --keys-only",
+    "erd:pawmento": "node scripts/extract-erd.mjs \"${PORTFOLIO_SOURCE_ROOT:-../..}/pawmento/backend\" diagrams/pawmento-erd.mmd --include MemberJpaEntity,MemberConsentJpaEntity,PetJpaEntity,DiaryEntryJpaEntity,DiaryAttachmentJpaEntity,PostJpaEntity,CommentJpaEntity,PostAttachmentJpaEntity,PostCategoryJpaEntity,PostcardJpaEntity,MediaAssetJpaEntity --infer-id-refs --strip-suffix JpaEntity --keys-only --id-alias author=Member,ownerMember=Member,uploaderMember=Member,category=PostCategory,asset=MediaAsset,profilePhotoAsset=MediaAsset,locationSourceAsset=MediaAsset,diary=DiaryEntry",
+    "diagrams": "node scripts/render-diagrams.mjs"
   },
   "dependencies": {
     "astro": "7.5.2"
   },
   "devDependencies": {
-    "node-html-parser": "^9.0.22"
+    "@mermaid-js/mermaid-cli": "^12.2.0",
+    "node-html-parser": "^9.0.22",
+    "sharp": "^0.35.6"
   }
 }

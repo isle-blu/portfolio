@@ -3,8 +3,8 @@ order: 3
 title: PawMento
 repo: https://github.com/likelion-backendschool-9th/pawmento
 cover:
-  image: /portfolio/images/placeholder.svg
-  imageAlt: PawMento 메인 이미지 자리표시
+  image: /portfolio/images/pawmento/pawmento.webp
+  imageAlt: PawMento 로고와 반려견 사진, 오늘의 질문 및 다이어리 메뉴가 있는 모바일 홈 화면
   summary: 반려동물 추억 기록 플랫폼
   period: 2026-11 - 2026-12
   team: 5인
@@ -25,8 +25,8 @@ architecture:
       points: [선택 근거는 6단계에서 작성, 비교한 대안은 6단계에서 작성]
     - title: 기술 C를 고른 이유
       points: [선택 근거는 6단계에서 작성, 비교한 대안은 6단계에서 작성]
-  diagram: /portfolio/images/placeholder.svg
-  erd: /portfolio/images/placeholder.svg
+  diagram: /portfolio/diagrams/pawmento-architecture.svg
+  erd: /portfolio/diagrams/pawmento-erd.svg
 features:
   - title: 커뮤니티 API와 정책 요구 반영
     points:

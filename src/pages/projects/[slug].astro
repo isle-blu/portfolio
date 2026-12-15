@@ -56,9 +56,19 @@ const sections = [
           </div>
         ))}
       </div>
-      <div class="pair">
-        <figure><img src={architecture.diagram} alt="시스템 아키텍처 다이어그램" /><figcaption>시스템 아키텍처</figcaption></figure>
-        <figure><img src={architecture.erd} alt="ERD" /><figcaption>ERD</figcaption></figure>
+      <div class="architecture-figures">
+        <figure>
+          <a href={architecture.diagram} target="_blank" rel="noopener">
+            <img src={architecture.diagram} alt="시스템 아키텍처 다이어그램" />
+          </a>
+          <figcaption>시스템 아키텍처 · 누르면 원본 크기로 열림</figcaption>
+        </figure>
+        <figure class="erd">
+          <a href={architecture.erd} target="_blank" rel="noopener">
+            <img src={architecture.erd} alt="ERD" />
+          </a>
+          <figcaption>ERD · 누르면 원본 크기로 열림</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -121,6 +131,9 @@ const sections = [
   figure { margin: 0; }
   figcaption { color: #666; font-size: 0.875rem; }
   img { display: block; width: 100%; height: auto; }
+  .architecture-figures { display: grid; gap: 1rem; }
+  .architecture-figures a { display: block; }
+  .erd img { max-height: 720px; object-fit: contain; }
 
   .decisions, .pair { display: grid; gap: 1rem; }
   .decisions { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 1.5rem; }

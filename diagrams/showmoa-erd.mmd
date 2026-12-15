@@ -1,0 +1,20 @@
+erDiagram
+    direction LR
+    PERFORMANCE {
+        Long id PK
+        Theatre theatre FK
+    }
+    THEATRE {
+        Long id PK
+    }
+    USER {
+        Long id PK
+    }
+    WISHLIST {
+        Long id PK
+        User user FK
+        Performance performance FK
+    }
+    THEATRE ||--o{ PERFORMANCE : "theatre"
+    USER ||--o{ WISHLIST : "user"
+    PERFORMANCE ||--o{ WISHLIST : "performance"

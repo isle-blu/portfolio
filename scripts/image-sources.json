@@ -1,0 +1,23 @@
+{
+  "showmoa": [
+    "profile/assets/showmoa.jpg"
+  ],
+  "test-moa": [
+    "profile/assets/test-moa.jpg",
+    "career/sources/test-moa/docs/images/home-mockup.png"
+  ],
+  "pawmento": [
+    "profile/assets/pawmento.jpg",
+    "pawmento/docs/Frontend/gifs/community.gif",
+    "pawmento/docs/Frontend/gifs/diary-calendar.gif",
+    "pawmento/docs/Frontend/gifs/family-invite.gif",
+    "pawmento/docs/Frontend/gifs/memory-garden.gif",
+    "pawmento/docs/Frontend/gifs/places-map.gif",
+    "pawmento/docs/Frontend/gifs/postcard.gif",
+    "pawmento/docs/Frontend/gifs/question.gif",
+    "pawmento/docs/Frontend/gifs/walk.gif",
+    "pawmento/docs/Frontend/screenshots/home-exhibition-desktop.png",
+    "pawmento/docs/Frontend/screenshots/home-exhibition-mobile.png",
+    "pawmento/docs/Frontend/screenshots/memory-pin-mobile.png"
+  ]
+}

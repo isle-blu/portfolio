@@ -1,0 +1,68 @@
+erDiagram
+    direction LR
+    COMMENT {
+        Long id PK
+        Long postId FK
+        Long authorId FK
+    }
+    DIARY_ATTACHMENT {
+        Long diaryId PK, FK
+        Long assetId PK, FK
+    }
+    DIARY_ENTRY {
+        Long id PK
+        Long petId FK
+        Long locationSourceAssetId FK
+    }
+    MEDIA_ASSET {
+        Long id PK
+        Long uploaderMemberId FK
+        Long petId FK
+    }
+    MEMBER_CONSENT {
+        Long id PK
+        Long member_id FK
+    }
+    MEMBER {
+        Long id PK
+    }
+    PET {
+        Long id PK
+        Long ownerMemberId FK
+        Long profilePhotoAssetId FK
+    }
+    POST_ATTACHMENT {
+        Long id PK
+        Post post FK
+        Long assetId FK
+    }
+    POST_CATEGORY {
+        Long id PK
+    }
+    POST {
+        Long id PK
+        Long authorId FK
+        Long categoryId FK
+    }
+    POSTCARD {
+        Long id PK
+        Long petId FK
+        Long ownerMemberId FK
+    }
+    COMMENT }o..|| POST : "postId"
+    COMMENT }o..|| MEMBER : "authorId"
+    DIARY_ATTACHMENT }o--|| DIARY_ENTRY : "diaryId"
+    DIARY_ATTACHMENT }o--|| MEDIA_ASSET : "assetId"
+    DIARY_ENTRY }o..|| PET : "petId"
+    DIARY_ENTRY }o..|| MEDIA_ASSET : "locationSourceAssetId"
+    MEDIA_ASSET }o..|| MEMBER : "uploaderMemberId"
+    MEDIA_ASSET }o..|| PET : "petId"
+    MEMBER_CONSENT }o..|| MEMBER : "memberId"
+    PET }o..|| MEMBER : "ownerMemberId"
+    PET }o..|| MEDIA_ASSET : "profilePhotoAssetId"
+    POST ||--o{ POST_ATTACHMENT : "post"
+    POST_ATTACHMENT }o..|| MEDIA_ASSET : "assetId"
+    POST }o..|| MEMBER : "authorId"
+    POST }o..|| POST_CATEGORY : "categoryId"
+    POSTCARD }o..|| PET : "petId"
+    POSTCARD }o..|| MEMBER : "ownerMemberId"

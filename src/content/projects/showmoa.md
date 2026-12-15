@@ -3,8 +3,8 @@ order: 1
 title: 쇼모아
 repo: https://github.com/dawn-guys/showmoa-backend
 cover:
-  image: /portfolio/images/placeholder.svg
-  imageAlt: 쇼모아 메인 이미지 자리표시
+  image: /portfolio/images/showmoa/showmoa.webp
+  imageAlt: 쇼모아 로고와 공연 포스터가 표시된 모바일 홈 화면
   summary: 공연 정보 통합 검색·찜 캘린더 서비스
   period: 2026-08 - 2026-11
   team: 4인
@@ -26,8 +26,8 @@ architecture:
       points: [선택 근거는 6단계에서 작성, 비교한 대안은 6단계에서 작성]
     - title: 기술 C를 고른 이유
       points: [선택 근거는 6단계에서 작성, 비교한 대안은 6단계에서 작성]
-  diagram: /portfolio/images/placeholder.svg
-  erd: /portfolio/images/placeholder.svg
+  diagram: /portfolio/diagrams/showmoa-architecture.svg
+  erd: /portfolio/diagrams/showmoa-erd.svg
 features:
   - title: 공연 정보 동기화 파이프라인
     points:

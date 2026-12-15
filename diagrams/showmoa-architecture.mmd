@@ -1,0 +1,25 @@
+flowchart LR
+    BUILD["서버 이미지 빌드 · Gradle bootJar"]
+    PROXY["Caddy · HTTPS 리버스 프록시"]
+    APP["Spring Boot · 공연 정보 서버"]
+    DB[("PostgreSQL · PostGIS")]
+    CACHE[("Valkey · Redis 호환 저장소")]
+    KOPIS["KOPIS · 공연 정보 API"]
+    NAVER["네이버 지도·API 허브"]
+    HOLIDAY["공공데이터 · 휴일 API"]
+    OAUTH["Google·Kakao · 소셜 로그인 설정"]
+    MAIL["Gmail · SMTP 발송 설정"]
+    ALLOY["Grafana Alloy · 앱·서버 지표 수집"]
+    CLOUD["Grafana Cloud · 지표 저장·조회"]
+
+    BUILD -->|서버용 Docker Compose| APP
+    PROXY -->|웹 요청 전달| APP
+    APP --> DB
+    APP --> CACHE
+    APP --> KOPIS
+    APP --> NAVER
+    APP --> HOLIDAY
+    APP -.-> OAUTH
+    APP -.-> MAIL
+    APP -->|Actuator · Prometheus 지표| ALLOY
+    ALLOY -->|앱·서버 지표 전송| CLOUD

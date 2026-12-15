@@ -1,0 +1,24 @@
+flowchart LR
+    CI["GitHub Actions · 프론트·백엔드·분석 검사"]
+    REGISTRY["GHCR · 컨테이너 이미지"]
+    DEPLOY["SSH · 테스트 서버 Compose 배포"]
+    HOST["호스트 Nginx · 도메인 진입점"]
+    PROXY["팀 Nginx · 리버스 프록시"]
+    FRONT["Next.js · 프론트엔드와 BFF"]
+    APP["Spring Boot · 테스트·채팅 서버"]
+    DB[("PostgreSQL · 서비스 DB")]
+    ANALYSIS["Python · AI 분석 서버"]
+    ANTHROPIC["Anthropic · 분석 API 설정"]
+    OAUTH["Google · 소셜 로그인 설정"]
+    PAYMENT["KakaoPay·Toss Payments · 결제 API 설정"]
+
+    CI -->|검사 후 이미지 푸시| REGISTRY
+    CI -->|develop 반영 시 SSH| DEPLOY
+    REGISTRY -->|배포 이미지 가져오기| DEPLOY
+    DEPLOY -.->|서비스 기동| PROXY
+    HOST --> PROXY --> FRONT -->|백엔드 요청| APP
+    APP --> DB
+    APP -->|내부 분석 요청| ANALYSIS
+    ANALYSIS -.-> ANTHROPIC
+    APP -.-> OAUTH
+    APP -.-> PAYMENT
