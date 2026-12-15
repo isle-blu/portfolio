@@ -1,0 +1,85 @@
+---
+import { profile } from '../data/profile';
+---
+<section id="profile" data-section="profile" aria-labelledby="profile-name">
+  <div class="summary">
+    <div class="photo" aria-hidden="true"></div>
+    <div>
+      <h1 id="profile-name">{profile.name}</h1>
+      <p class="tagline">{profile.tagline}</p>
+      <dl class="contact">
+        <dt>생년월일</dt>
+        <dd>{profile.birthDate}</dd>
+        <dt>이메일</dt>
+        <dd><a href={`mailto:${profile.email}`}>{profile.email}</a></dd>
+        <dt>GitHub</dt>
+        <dd><a href={profile.github}>{profile.github.replace('https://', '')}</a></dd>
+        <dt>블로그</dt>
+        <dd><a href={profile.blog}>{new URL(profile.blog).hostname}</a></dd>
+      </dl>
+    </div>
+  </div>
+
+  <div class="details">
+    <div class="block">
+      <h2>학력</h2>
+      <div>{profile.education.school} <span>{profile.education.period} · {profile.education.status}</span></div>
+      <div><span>{profile.education.details}</span></div>
+    </div>
+    <div class="block">
+      <h2>교육 이수</h2>
+      {profile.training.map(({ name, organization, period }) => (
+        <div>{name} <span>{organization} · {period}</span></div>
+      ))}
+    </div>
+    <div class="block">
+      <h2>자격증</h2>
+      <div>{profile.certificate.name} <span>{profile.certificate.issuer} · {profile.certificate.date}</span></div>
+    </div>
+    <div class="block">
+      <h2>어학</h2>
+      <div>{profile.language.name} <span>{profile.language.date}</span></div>
+    </div>
+    <div class="block stack">
+      <h2>기술 스택</h2>
+      <dl data-profile-stack>
+        {profile.skills.map(({ area, names }) => (
+          <div class="skill-group">
+            <dt>{area}</dt>
+            <dd>
+              <ul>{names.map((name) => <li>{name}</li>)}</ul>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+  section { padding: 3rem 0; }
+  .summary { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 2rem; }
+  .photo { width: 140px; height: 140px; border: 1px solid #bbb; border-radius: 50%; background: #e4e4e4; }
+  h1 { margin: 0 0 0.5rem; }
+  .tagline { margin: 0 0 1.25rem; font-size: 1.125rem; }
+  .contact, .skill-group { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 0.375rem 0.75rem; }
+  dl, dd { margin: 0; }
+  dd { overflow-wrap: anywhere; }
+  dt, .block span { color: #666; }
+
+  .details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 2rem; margin-top: 1.5rem; }
+  .block { padding: 0.875rem 1rem; background: #f3f3f3; border: 1px solid #bbb; }
+  .block h2 { margin: 0 0 0.5rem; font-size: 1rem; }
+  .stack { grid-column: 1 / -1; }
+  .stack dl { display: grid; gap: 0.5rem; }
+  .skill-group { align-items: center; }
+  .skill-group ul { display: flex; flex-wrap: wrap; gap: 0.375rem; margin: 0; padding: 0; list-style: none; }
+  .skill-group li { padding: 0.125rem 0.5rem; border: 1px solid #bbb; border-radius: 1rem; font-size: 0.875rem; }
+
+  @media (max-width: 720px) {
+    section { padding: 2rem 0; }
+    .summary, .details, .skill-group { grid-template-columns: minmax(0, 1fr); }
+    .summary { gap: 1rem; }
+    .photo { width: 96px; height: 96px; }
+  }
+</style>
