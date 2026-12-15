@@ -1,0 +1,22 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ProjectCover from './ProjectCover.astro';
+
+interface Props {
+  entry: CollectionEntry<'projects'>;
+}
+
+const { entry } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const detailHref = `${base}projects/${entry.id}/`;
+---
+<article data-card={entry.id}>
+  <ProjectCover project={entry.data} troubleshootingHref={`${detailHref}#troubleshooting-1`}>
+    <a class="more" href={detailHref}>상세 보기 →</a>
+  </ProjectCover>
+</article>
+
+<style>
+  article { border: 1px solid #222; }
+  .more { justify-self: end; font-size: 0.875rem; }
+</style>

@@ -1,0 +1,147 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ProjectCover from '../../components/ProjectCover.astro';
+
+type ProjectEntry = CollectionEntry<'projects'>;
+interface Props {
+  entry: ProjectEntry;
+  previous?: ProjectEntry;
+  next?: ProjectEntry;
+}
+
+export async function getStaticPaths() {
+  const entries = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+  return entries.map((entry, index) => {
+    if (entry.body?.trim()) {
+      throw new Error(`${entry.filePath ?? `${entry.id}.md`} (body): 마크다운 본문은 비워 두어야 한다`);
+    }
+    return {
+      params: { slug: entry.id },
+      props: { entry, previous: entries[index - 1], next: entries[index + 1] },
+    };
+  });
+}
+
+const { entry, previous, next } = Astro.props;
+const { architecture, features, troubleshooting, repo } = entry.data;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const sections = [
+  { id: 'overview', title: '소개' },
+  { id: 'architecture', title: '기술선택 및 아키텍처' },
+  { id: 'features', title: '핵심 기능 구현' },
+  { id: 'troubleshooting', title: '문제해결 및 성장' },
+];
+---
+<Base>
+  <nav data-jump aria-label="구역 바로가기">
+    <div class="wrap jump-links">
+      {sections.map(({ id, title }) => <a href={`#${id}`}>{title}</a>)}
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section id="overview" aria-labelledby="overview-title">
+      <h2 id="overview-title">소개</h2>
+      <ProjectCover project={entry.data} troubleshootingHref="#troubleshooting-1" detail />
+    </section>
+
+    <section id="architecture">
+      <h2>기술선택 및 아키텍처</h2>
+      <div class="decisions">
+        {architecture.decisions.map(({ title, points }) => (
+          <div class="decision">
+            <h3>{title}</h3>
+            <ul>{points.map((point) => <li>{point}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+      <div class="pair">
+        <figure><img src={architecture.diagram} alt="시스템 아키텍처 다이어그램" /><figcaption>시스템 아키텍처</figcaption></figure>
+        <figure><img src={architecture.erd} alt="ERD" /><figcaption>ERD</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="features">
+      <h2>핵심 기능 구현</h2>
+      {features.map(({ title, points, flowchart, snippet }) => (
+        <article class="feature">
+          <h3>{title}</h3>
+          <ul>{points.map((point) => <li>{point}</li>)}</ul>
+          <div class="pair">
+            <figure><img src={flowchart} alt={`${title} 플로우차트`} /><figcaption>플로우차트</figcaption></figure>
+            <div>
+              <pre tabindex="0"><code class={`language-${snippet.lang}`}>{snippet.code}</code></pre>
+              <a href={snippet.permalink}>{snippet.permalink === repo ? 'GitHub 저장소 (코드 링크는 6단계에서 작성)' : 'GitHub에서 원본 보기'} ↗</a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </section>
+
+    <section id="troubleshooting">
+      <h2>문제해결 및 성장</h2>
+      {troubleshooting.map((item, index) => (
+        <article class="troubleshooting" id={`troubleshooting-${index + 1}`}>
+          <h3>{item.title}</h3>
+          <div class="pair">
+            <dl>
+              <dt>문제</dt><dd>{item.problem}</dd>
+              <dt>원인</dt><dd>{item.cause}</dd>
+              <dt>해결</dt><dd>{item.solution}</dd>
+              <dt>결과</dt><dd>{item.result}</dd>
+              <dt>배운 점</dt><dd>{item.learned}</dd>
+            </dl>
+            <div class="comparison">
+              <figure><img src={item.before} alt="" /><figcaption>전 (Before)</figcaption></figure>
+              <figure><img src={item.after} alt="" /><figcaption>후 (After)</figcaption></figure>
+            </div>
+          </div>
+        </article>
+      ))}
+    </section>
+
+    <div class="adjacent">
+      {previous ? <a href={`${base}projects/${previous.id}/`}>← 이전 프로젝트: {previous.data.title}</a> : <a href={base}>← 전체 프로젝트</a>}
+      {next ? <a href={`${base}projects/${next.id}/`}>다음 프로젝트: {next.data.title} →</a> : <a href={base}>전체 프로젝트 →</a>}
+    </div>
+  </main>
+</Base>
+
+<style>
+  [data-jump] { position: sticky; top: 52px; z-index: 1; background: #fff; border-bottom: 1px solid #bbb; }
+  .jump-links { display: flex; gap: 0.5rem; padding-block: 0.5rem; }
+  .jump-links a { padding: 0.25rem 0.625rem; border: 1px solid #bbb; text-decoration: none; font-size: 0.875rem; }
+  .jump-links a:last-child { border-color: #222; background: #e4e4e4; }
+
+  section, .troubleshooting { scroll-margin-top: 104px; }
+  section { padding-block: 3rem; border-bottom: 1px dashed #bbb; }
+  h2, h3 { margin: 0 0 1rem; }
+  ul { padding-inline-start: 1.125rem; }
+  figure { margin: 0; }
+  figcaption { color: #666; font-size: 0.875rem; }
+  img { display: block; width: 100%; height: auto; }
+
+  .decisions, .pair { display: grid; gap: 1rem; }
+  .decisions { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 1.5rem; }
+  .decision { padding: 1rem; background: #f3f3f3; border: 1px solid #bbb; }
+  .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .feature + .feature, .troubleshooting + .troubleshooting { margin-top: 1.5rem; }
+  pre { margin: 0 0 0.5rem; min-height: 200px; overflow-x: auto; padding: 1rem; background: #2b2b2b; color: #ddd; }
+  .troubleshooting { border: 1px solid #222; }
+  .troubleshooting h3 { margin: 0; padding: 0.75rem 1rem; background: #e4e4e4; }
+  .troubleshooting .pair { padding: 1rem; }
+  dl { display: grid; grid-template-columns: 5rem minmax(0, 1fr); align-content: start; margin: 0; }
+  dt, dd { padding: 0.5rem 0.625rem; border-top: 1px solid #bbb; margin: 0; }
+  dt { background: #f3f3f3; }
+  .comparison { display: grid; gap: 0.5rem; }
+  .adjacent { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding-block: 2rem; }
+
+  @media (max-width: 720px) {
+    .jump-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.375rem; }
+    .jump-links a { text-align: center; }
+    section, .troubleshooting { scroll-margin-top: 140px; }
+    section { padding-block: 2rem; }
+    .decisions, .pair { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

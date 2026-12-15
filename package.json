@@ -6,7 +6,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "test": "node --test 'tests/**/*.test.mjs'"
+    "test": "node --test 'tests/**/*.test.mjs'",
+    "check:placeholders": "node scripts/check-placeholders.mjs"
   },
   "dependencies": {
     "astro": "7.5.2"

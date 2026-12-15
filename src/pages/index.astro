@@ -1,9 +1,26 @@
 ---
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import OtherProjects from '../components/OtherProjects.astro';
 import Profile from '../components/Profile.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 ---
 <Base>
   <main class="wrap">
     <Profile />
+    <section data-section="projects" aria-labelledby="projects">
+      <h2 id="projects">프로젝트</h2>
+      <div class="cards">
+        {projects.map((entry) => <ProjectCard {entry} />)}
+      </div>
+    </section>
+    <OtherProjects />
   </main>
 </Base>
+
+<style>
+  section { padding-block: 2rem; border-block: 1px dashed #bbb; }
+  .cards { display: grid; gap: 1.5rem; }
+</style>

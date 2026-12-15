@@ -25,6 +25,7 @@ jobs:
           PUPPETEER_SKIP_DOWNLOAD: '1'
       - run: npm run build
       - run: npm test
+      - run: npm run check:placeholders
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist

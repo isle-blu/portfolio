@@ -1,0 +1,69 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  project: CollectionEntry<'projects'>['data'];
+  troubleshootingHref: string;
+  detail?: boolean;
+}
+
+const { project, troubleshootingHref, detail = false } = Astro.props;
+const { cover, troubleshooting, repo, title } = project;
+const Heading = detail ? 'h1' : 'h3';
+---
+<div class:list={['cover', { detail }]}>
+  <img data-field="image" src={cover.image} alt={cover.imageAlt} />
+  <div class="body">
+    <Heading>{title}</Heading>
+    <p data-field="summary">{cover.summary}</p>
+    <dl>
+      <dt>기간</dt><dd data-field="period">{cover.period}</dd>
+      <dt>팀</dt><dd data-field="team">{cover.team}</dd>
+      <dt>역할</dt><dd data-field="role">{cover.role}</dd>
+      <dt>핵심 기능</dt>
+      <dd data-field="features">
+        {detail ? <ul>{cover.features.map((feature) => <li>{feature}</li>)}</ul> : cover.features.join(', ')}
+      </dd>
+      <dt>대표 수치</dt>
+      <dd data-field="metric">
+        <strong>{cover.metric}</strong>
+        {detail && cover.metricsExtra.length > 0 && <ul>{cover.metricsExtra.map((metric) => <li>{metric}</li>)}</ul>}
+      </dd>
+      <dt>트러블슈팅</dt>
+      <dd data-field="troubleshooting"><a href={troubleshootingHref}>{troubleshooting[0].title} →</a></dd>
+      <dt>기술</dt>
+      <dd data-field="stack"><ul class="stack">{cover.stack.map((skill) => <li>{skill}</li>)}</ul></dd>
+      {detail && (
+        <>
+          <dt>링크</dt><dd><a href={repo}>GitHub 저장소 ↗</a></dd>
+        </>
+      )}
+    </dl>
+    <slot />
+  </div>
+</div>
+
+<style>
+  .cover { display: grid; grid-template-columns: minmax(0, 36%) minmax(0, 1fr); }
+  .detail { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
+  img { width: 100%; height: 100%; min-height: 240px; object-fit: cover; }
+  .detail img { min-height: 300px; }
+  .body { display: grid; align-content: start; gap: 0.625rem; padding: 1.25rem; }
+  .detail .body { padding: 0; }
+  h1, h3, p, dl, dd { margin: 0; }
+  dl { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 0.5rem 0.75rem; }
+  dt { color: #666; }
+  dd { overflow-wrap: anywhere; }
+  dd ul { margin: 0; padding-inline-start: 1.125rem; }
+  [data-field="metric"] { background: #e4e4e4; padding: 0.25rem 0.5rem; }
+  [data-field="troubleshooting"] { background: #f3f3f3; border-inline-start: 3px solid #222; padding: 0.25rem 0.5rem; }
+  .stack { display: flex; flex-wrap: wrap; gap: 0.375rem; list-style: none; padding: 0; }
+  .stack li { border: 1px solid #bbb; border-radius: 1rem; padding: 0.125rem 0.5rem; font-size: 0.875rem; }
+
+  @media (max-width: 720px) {
+    .cover, .detail { grid-template-columns: minmax(0, 1fr); }
+    .detail { gap: 1rem; }
+    img, .detail img { height: auto; min-height: 180px; }
+    dl { grid-template-columns: 5rem minmax(0, 1fr); }
+  }
+</style>
