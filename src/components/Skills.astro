@@ -1,0 +1,65 @@
+---
+import { profile } from '../data/profile';
+---
+
+<section id="skills" data-section="skills" aria-labelledby="skills-title">
+  <div class="wrap">
+    <h2 id="skills-title">기술 스택</h2>
+    <div class="sk4">
+      {profile.skills.map(({ area, names }) => (
+        <div data-skill-group>
+          <h3>{area}</h3>
+          <ul class="chips">
+            {names.map((name) => <li>{name}</li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  h2 {
+    margin: 0 0 32px;
+    color: var(--fg);
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .sk4 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+  }
+  h3 {
+    margin: 0 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+    color: var(--sub);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .chips li {
+    padding: 1px 9px;
+    border: 1px solid var(--line2);
+    border-radius: 6px;
+    color: var(--fg2);
+    background: var(--bg2);
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  @media (max-width: 860px) {
+    h2 { margin-bottom: 24px; font-size: 22px; }
+    .sk4 { grid-template-columns: minmax(0, 1fr); row-gap: 24px; }
+  }
+</style>

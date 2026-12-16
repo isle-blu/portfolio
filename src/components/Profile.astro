@@ -4,8 +4,8 @@ import { profile } from '../data/profile';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const { name, tagline, role, photo, email, github, blog, birthDate, education, training, certificate, language } = profile;
 ---
-<section id="top" data-section="profile" aria-labelledby="profile-name">
-  <div class="hero2">
+<section class="hero2" id="top" data-section="profile" aria-labelledby="profile-name">
+  <div class="wrap">
     <div class="side">
       <img class="photo" src={`${base}${photo}`} width="640" height="640" alt={`${name} 프로필 사진`} />
       <dl class="profile">
@@ -47,30 +47,15 @@ const { name, tagline, role, photo, email, github, blog, birthDate, education, t
       </dl>
     </div>
   </div>
-  <div class="block stack" id="skills">
-    <h2>기술 스택</h2>
-    <dl data-profile-stack>
-      {profile.skills.map(({ area, names }) => (
-        <div class="skill-group">
-          <dt>{area}</dt>
-          <dd>
-            <ul>{names.map((name) => <li>{name}</li>)}</ul>
-          </dd>
-        </div>
-      ))}
-    </dl>
-  </div>
 </section>
 
 <style>
-  .hero2 {
+  .hero2 { background: var(--glow); }
+  .hero2 > .wrap {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
     column-gap: 32px;
     align-items: start;
-    padding-block: 80px;
-    background: var(--glow);
-    border-bottom: 1px solid var(--line);
   }
   .side { grid-column: span 4; }
   .intro { grid-column: span 8; }
@@ -117,21 +102,8 @@ const { name, tagline, role, photo, email, github, blog, birthDate, education, t
   .profile a:hover { color: var(--hl); }
   .num { font-family: "Geist Mono", ui-monospace, monospace; }
 
-  .stack {
-    margin-block: 32px 48px;
-    padding: 16px;
-    border: 1px solid var(--line);
-    border-radius: 6px;
-    background: var(--panel);
-  }
-  .stack h2 { margin: 0 0 8px; font-size: 17px; }
-  .stack dl { display: grid; gap: 8px; }
-  .skill-group { display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: center; gap: 8px; }
-  .skill-group ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-  .skill-group li { padding-inline: 8px; border: 1px solid var(--line2); border-radius: 6px; font-size: 14px; }
-
   @media (max-width: 860px) {
-    .hero2 { grid-template-columns: minmax(0, 1fr); padding-block: 48px; }
+    .hero2 > .wrap { grid-template-columns: minmax(0, 1fr); }
     .side, .intro { display: contents; }
     .photo { order: 1; width: 160px; max-width: 100%; margin-bottom: 24px; }
     .who { order: 2; }
@@ -139,9 +111,5 @@ const { name, tagline, role, photo, email, github, blog, birthDate, education, t
     .sub { order: 4; font-size: 15px; }
     .side .profile { order: 5; }
     .intro .profile { order: 6; margin-top: 0; border-top: 0; }
-  }
-
-  @media (max-width: 720px) {
-    .skill-group { grid-template-columns: minmax(0, 1fr); }
   }
 </style>

@@ -10,7 +10,7 @@ test('메인 프로젝트 카드 3개가 같은 표지 항목을 순서대로 �
   const page = readDistPage('index.html');
   assert.deepEqual(
     page.querySelectorAll('main > [data-section]').map((section) => section.getAttribute('data-section')),
-    ['profile', 'projects', 'other-projects'],
+    ['profile', 'skills', 'projects', 'other-projects'],
   );
   const cards = page.querySelectorAll('[data-section="projects"] [data-card]');
   assert.deepEqual(cards.map((card) => card.getAttribute('data-card')), slugs);

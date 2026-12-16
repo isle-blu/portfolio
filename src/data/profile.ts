@@ -24,12 +24,9 @@ export const profile = {
   },
   language: { name: 'OPIC IM2', date: '2025-08' },
   skills: [
-    { area: '언어', names: ['Java'] },
-    { area: '백엔드', names: ['Spring Boot', 'JPA/Hibernate', 'REST API'] },
+    { area: '언어 · 백엔드', names: ['Java', 'Spring Boot', 'JPA/Hibernate', 'REST API'] },
     { area: '데이터베이스', names: ['PostgreSQL'] },
-    { area: '인프라·배포', names: ['Docker', 'GitHub Actions', 'Nginx', 'Linux', 'AWS'] },
-    { area: '모니터링', names: ['Grafana'] },
-    { area: '테스트', names: ['JUnit5'] },
-    { area: '협업', names: ['Git/GitHub'] },
+    { area: '인프라 · 배포', names: ['Docker', 'GitHub Actions', 'Nginx', 'Linux', 'AWS'] },
+    { area: '테스트 · 운영 · 협업', names: ['JUnit5', 'Grafana', 'Git/GitHub'] },
   ],
 };

@@ -4,16 +4,20 @@ import Base from '../layouts/Base.astro';
 import OtherProjects from '../components/OtherProjects.astro';
 import Profile from '../components/Profile.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import Skills from '../components/Skills.astro';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 ---
 <Base>
-  <main class="wrap">
+  <main>
     <Profile />
+    <Skills />
     <section data-section="projects" aria-labelledby="projects">
-      <h2 id="projects">프로젝트</h2>
-      <div class="cards">
-        {projects.map((entry) => <ProjectCard {entry} />)}
+      <div class="wrap">
+        <h2 id="projects">프로젝트</h2>
+        <div class="cards">
+          {projects.map((entry) => <ProjectCard {entry} />)}
+        </div>
       </div>
     </section>
     <OtherProjects />
@@ -21,6 +25,14 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
 </Base>
 
 <style>
-  section { padding-block: 2rem; border-block: 1px dashed #bbb; }
+  main > :global(section[data-section]) {
+    padding-block: 80px;
+    border-bottom: 1px solid var(--line);
+  }
   .cards { display: grid; gap: 1.5rem; }
+
+  @media (max-width: 860px) {
+    main > :global(section[data-section]) { padding-block: 56px; }
+    main > :global(section[data-section="profile"]) { padding-block: 48px; }
+  }
 </style>

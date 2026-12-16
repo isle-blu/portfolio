@@ -18,21 +18,18 @@ test('메인 소개에 보이는 소개 문장과 필수 값이 있다', () => {
   }
 });
 
-test('기술 스택은 7개 영역에 13개 스킬을 각각 한 번씩 보여 준다', () => {
-  const groups = readDistPage('index.html').querySelectorAll('[data-section="profile"] [data-profile-stack] > div');
-  const visibleGroups = groups.filter((group) => visibleText(group)).map((group) => ({
-    area: visibleText(group.querySelector('dt')),
-    skills: group.querySelectorAll('dd li').map(visibleText).filter(Boolean),
+test('기술 스택은 4묶음에 13개 스킬을 각각 한 번씩 보여 준다', () => {
+  const groups = readDistPage('index.html').querySelectorAll('main > [data-section="skills"] [data-skill-group]');
+  const visibleGroups = groups.map((group) => ({
+    area: visibleText(group.querySelector('h3')),
+    skills: group.querySelectorAll('ul > li').map(visibleText),
   }));
 
   assert.deepEqual(visibleGroups, [
-    { area: '언어', skills: ['Java'] },
-    { area: '백엔드', skills: ['Spring Boot', 'JPA/Hibernate', 'REST API'] },
+    { area: '언어 · 백엔드', skills: ['Java', 'Spring Boot', 'JPA/Hibernate', 'REST API'] },
     { area: '데이터베이스', skills: ['PostgreSQL'] },
-    { area: '인프라·배포', skills: ['Docker', 'GitHub Actions', 'Nginx', 'Linux', 'AWS'] },
-    { area: '모니터링', skills: ['Grafana'] },
-    { area: '테스트', skills: ['JUnit5'] },
-    { area: '협업', skills: ['Git/GitHub'] },
+    { area: '인프라 · 배포', skills: ['Docker', 'GitHub Actions', 'Nginx', 'Linux', 'AWS'] },
+    { area: '테스트 · 운영 · 협업', skills: ['JUnit5', 'Grafana', 'Git/GitHub'] },
   ]);
 });
 
