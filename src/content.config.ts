@@ -28,6 +28,7 @@ const projects = defineCollection({
       team: text,
       role: text,
       features: items,
+      contribution: items,
       metric: text,
       metricsExtra: z.array(text),
       stack: items,

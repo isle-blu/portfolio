@@ -11,10 +11,13 @@ cover:
   summary: 개발자·테스터 연결 피드백 플랫폼
   period: 2026-10 – 2026-11
   team: 5인
-  role: 백엔드
+  role: 백엔드 · 프론트 공통
   features:
     - 테스트 의뢰·보상·피드백 운영
     - SSE 실시간 채팅(새 메시지/읽음)
+  contribution:
+    - 실시간 채팅
+    - 프론트 공통·배포
   metric: PR 140여 건을 같은 규칙으로 병합, 병합만으로 테스트 서버 반영
   metricsExtra:
     - 자동 배포 파이프라인 착수 4일 내 구축

@@ -44,12 +44,12 @@ const externalLinks = [
     </a>
     <div class="pi">
       <div class="row">
-        <small>핵심 기능</small>
+        <small>서비스 기능</small>
         <span data-field="features">{cover.features.join(', ')}</span>
       </div>
       <div class="row">
-        <small>대표 수치</small>
-        <strong data-field="metric">{cover.metric}</strong>
+        <small>내 담당</small>
+        <span data-field="contribution">{cover.contribution.join(', ')}</span>
       </div>
       <div data-field="troubleshooting">
         <a class="row ts" href={`${detailHref}#troubleshooting-1`}>
@@ -131,7 +131,6 @@ const externalLinks = [
   .row { display: block; padding-block: 12px; }
   .pi > .row:first-child { padding-top: 0; }
   .row small { display: block; margin-bottom: 3px; color: var(--sub); font-size: 13px; }
-  .row strong { color: var(--fg); font-weight: 600; }
   .ts { position: relative; padding-right: 32px; }
   .ts small, .ts .arr { color: var(--hl); }
   .ts small { font-weight: 600; }
@@ -168,6 +167,7 @@ const externalLinks = [
   @media (max-width: 860px) {
     .pcard { padding-block: 40px; }
     .pb { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-    .meta { flex-basis: 100%; }
+    .meta { flex-basis: 100%; white-space: normal; }
+    .meta > span { white-space: nowrap; }
   }
 </style>

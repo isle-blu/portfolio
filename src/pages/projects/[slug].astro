@@ -71,8 +71,10 @@ const steps = [
             <dl class="kv">
               <dt>기간</dt><dd class="num">{cover.period}</dd>
               <dt>팀 · 역할</dt><dd>{cover.team}{' · '}{cover.role}</dd>
-              <dt>핵심 기능</dt>
+              <dt>서비스 기능</dt>
               <dd><ul>{cover.features.map((feature) => <li>{feature}</li>)}</ul></dd>
+              <dt>내 담당</dt>
+              <dd><ul>{cover.contribution.map((item) => <li>{item}</li>)}</ul></dd>
               <dt>링크</dt>
               <dd class="project-links">
                 {projectLinks.map(({ label, url }) => (
