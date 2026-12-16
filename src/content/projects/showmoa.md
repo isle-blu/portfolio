@@ -6,7 +6,7 @@ cover:
   image: /portfolio/images/showmoa/cover.webp
   imageAlt: 쇼모아 앱의 홈, 공연 검색, 공연 상세 화면
   summary: 공연 정보 통합 검색·찜 캘린더 서비스
-  period: 2026-08 - 2026-11
+  period: 2026-08 – 2026-11
   team: 4인
   role: CTO · 백엔드
   features:

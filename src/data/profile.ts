@@ -9,13 +9,13 @@ export const profile = {
   blog: 'https://isle-blu.github.io/',
   education: {
     school: '한양대학교',
-    period: '2017-03 - 2026-02',
+    period: '2017-03 – 2026-02',
     status: '졸업',
     details: '교육공학과 주전공 · 컴퓨터소프트웨어학부 부전공 · 학점 3.97/4.5',
   },
   training: [
-    { name: '소프트웨어마에스트로 13기', organization: '한국정보산업연합회', period: '2022-04 - 2022-12' },
-    { name: '백엔드 Java & Spring 부트캠프 26기', organization: '멋쟁이사자처럼', period: '2026-06 - 2026-12' },
+    { name: '소프트웨어마에스트로 13기', organization: '한국정보산업연합회', period: '2022-04 – 2022-12' },
+    { name: '백엔드 Java & Spring 부트캠프 26기', organization: '멋쟁이사자처럼', period: '2026-06 – 2026-12' },
   ],
   certificate: {
     name: 'TOPCIT LEVEL3',

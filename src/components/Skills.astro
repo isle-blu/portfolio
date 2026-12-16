@@ -33,10 +33,8 @@ import { profile } from '../data/profile';
     gap: 32px;
   }
   h3 {
-    margin: 0 0 16px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid var(--line);
-    color: var(--sub);
+    margin: 0 0 12px;
+    color: var(--hl);
     font-size: 13px;
     font-weight: 600;
   }
@@ -57,13 +55,7 @@ import { profile } from '../data/profile';
     font-size: 13px;
     line-height: 1.7;
   }
-  :global(:root[data-theme="light"]) h3 { color: var(--hl); }
-  :global(:root[data-theme="light"]) .chips li {
-    background: var(--hl-soft);
-    border-color: var(--hl-line);
-    color: var(--hl);
-  }
-  :global(:root[data-theme="light"]) h2::before {
+  h2::before {
     content: "";
     display: inline-block;
     width: 4px;

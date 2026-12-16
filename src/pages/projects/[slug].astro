@@ -220,24 +220,46 @@ const steps = [
 <script is:inline>
   (() => {
     const tabs = document.querySelector('[data-jump]');
+    const wrap = tabs.querySelector('.wrap');
     const links = [...tabs.querySelectorAll('a')];
     const sections = links.map((link) => document.getElementById(link.hash.slice(1)));
+    const compactTabs = matchMedia('(max-width: 860px)');
+    let current = -1;
 
+    const updateMore = () => {
+      const lastTabRight = links.at(-1).getBoundingClientRect().right;
+      const wrapRight = wrap.getBoundingClientRect().right;
+      tabs.toggleAttribute('data-more', compactTabs.matches && lastTabRight > wrapRight + 1);
+    };
     const update = () => {
       const marker = parseFloat(getComputedStyle(tabs).top) + tabs.offsetHeight + 24;
       let active = 0;
       sections.forEach((section, index) => {
         if (section.getBoundingClientRect().top <= marker) active = index;
       });
-      links.forEach((link, index) => {
-        if (index === active) link.setAttribute('aria-current', 'true');
-        else link.removeAttribute('aria-current');
-      });
+      if (active !== current) {
+        current = active;
+        const link = links[active];
+        links.forEach((tab) => {
+          if (tab === link) tab.setAttribute('aria-current', 'true');
+          else tab.removeAttribute('aria-current');
+        });
+        if (compactTabs.matches) {
+          const viewport = wrap.getBoundingClientRect();
+          const bounds = link.getBoundingClientRect();
+          if (bounds.left < viewport.left || bounds.right > viewport.right) {
+            wrap.scrollTo({ left: link.offsetLeft - 20 });
+          }
+        }
+      }
+      updateMore();
     };
 
+    wrap.addEventListener('scroll', updateMore, { passive: true });
     addEventListener('scroll', update, { passive: true });
     addEventListener('resize', update);
     addEventListener('pageshow', update);
+    document.fonts.ready.then(updateMore);
     update();
   })();
 </script>
@@ -325,7 +347,7 @@ const steps = [
     background: var(--line2);
   }
   .dsec h2 { margin-bottom: 32px; font-size: 28px; letter-spacing: -0.02em; }
-  :global(:root[data-theme="light"]) .dsec h2::before {
+  .dsec h2::before {
     content: "";
     display: inline-block;
     width: 4px;
@@ -350,19 +372,14 @@ const steps = [
     list-style: none;
   }
   .chips li { padding: 1px 9px; border: 1px solid var(--line2); border-radius: 6px; background: var(--bg2); font-size: 13px; }
-  :global(:root[data-theme="light"]) .chips li {
-    background: var(--hl-soft);
-    border-color: var(--hl-line);
-    color: var(--hl);
-  }
-  .metric, .tslink { display: flex; gap: 16px; padding-block: 14px; border-top: 1px solid var(--line); }
+  .metric, .tslink { display: flex; gap: 16px; padding-block: 14px; }
   .metric { align-items: flex-start; gap: 12px; }
   .metric svg { margin-top: 3px; color: var(--hl); }
   .metric small, .tslink small { display: block; color: var(--sub); font-size: 13px; }
   .metric small { margin-bottom: 2px; }
   .metric strong { display: block; color: var(--fg); font-weight: 600; line-height: 1.5; }
   .metric .metrics-extra { margin-top: 6px; }
-  .tslink { justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); }
+  .tslink { justify-content: space-between; align-items: center; }
   .tslink small, .tslink svg, .tslink:hover span { color: var(--hl); }
   .tslink small { margin-bottom: 2px; font-weight: 600; }
   .tslink span { color: var(--fg); font-weight: 500; line-height: 1.5; }
@@ -425,8 +442,8 @@ const steps = [
     background: var(--diagram);
   }
   .comparison figure { padding: 18px 24px; }
-  .comparison figure + figure { border-top: 1px solid var(--line); }
-  .comparison figcaption { margin-top: 8px; color: var(--sub); font-size: 13px; }
+  .comparison figure + figure { border-top: 1px solid var(--diagram-line); }
+  .comparison figcaption { margin-top: 8px; color: var(--diagram-sub); font-size: 13px; }
 
   .adj { padding-top: 48px; }
   .adj a { padding: 16px 24px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
@@ -441,7 +458,11 @@ const steps = [
     .dhero::after, .dsec::after { width: calc(100% - 40px); }
     h1 { font-size: 28px; }
     .sum { font-size: 15px; }
-    .tabs .wrap { gap: 20px; }
+    .tabs .wrap { position: relative; gap: 16px; }
+    .tabs[data-more] .wrap {
+      -webkit-mask-image: linear-gradient(to right, black calc(100% - 32px), transparent);
+      mask-image: linear-gradient(to right, black calc(100% - 32px), transparent);
+    }
     .dsec { padding-block: 56px; }
     .dsec h2 { margin-bottom: 24px; font-size: 22px; }
     .feat h3, .ts-heading h3 { font-size: 17px; }

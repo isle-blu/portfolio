@@ -6,7 +6,7 @@ cover:
   image: /portfolio/images/test-moa/cover.webp
   imageAlt: Test Moa 웹 홈 화면
   summary: 개발자·테스터 연결 피드백 플랫폼
-  period: 2026-10 - 2026-11
+  period: 2026-10 – 2026-11
   team: 5인
   role: 백엔드
   features:

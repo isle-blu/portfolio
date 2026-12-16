@@ -6,7 +6,7 @@ cover:
   image: /portfolio/images/pawmento/cover.webp
   imageAlt: PawMento 앱의 다이어리 캘린더, 커뮤니티, 엽서 화면
   summary: 반려동물 추억 기록 플랫폼
-  period: 2026-11 - 2026-12
+  period: 2026-11 – 2026-12
   team: 5인
   role: 백엔드
   features:

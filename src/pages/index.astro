@@ -47,7 +47,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
     line-height: 1.2;
     letter-spacing: -0.02em;
   }
-  :global(:root[data-theme="light"]) #projects::before {
+  #projects::before {
     content: "";
     display: inline-block;
     width: 4px;

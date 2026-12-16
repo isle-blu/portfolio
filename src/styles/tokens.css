@@ -34,9 +34,11 @@
   --code: #13161b;
   --code-fg: #d5dae1;
   --shadow: 0 0 0 1px rgb(255 255 255 / 6%), 0 20px 48px -20px rgb(0 0 0 / 70%);
-  --glow: radial-gradient(60% 50% at 50% 0%, rgb(124 176 255 / 12%), transparent 70%);
+  --glow: none;
   --nav: rgb(15 17 21 / 80%);
   --diagram: #f4f5f7;
+  --diagram-sub: #555d68;
+  --diagram-line: #e4e7eb;
 }
 
 :root[data-theme="light"] {
@@ -60,4 +62,6 @@
   --glow: none;
   --nav: rgb(255 255 255 / 85%);
   --diagram: #fff;
+  --diagram-sub: #555d68;
+  --diagram-line: #e4e7eb;
 }

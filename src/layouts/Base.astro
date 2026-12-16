@@ -169,15 +169,10 @@ const portfolioUrl = import.meta.env.BASE_URL.replace(/\/?$/, '/');
     height: 32px;
     margin-left: 8px;
     padding: 0 16px;
-    border: 1px solid var(--line2);
-    color: var(--accent-fg);
-    background: var(--accent);
-    font-weight: 500;
-  }
-  :global(:root[data-theme="light"]) .links a.btn {
+    border: 1px solid var(--hl);
+    color: var(--bg);
     background: var(--hl);
-    color: #fff;
-    border-color: var(--hl);
+    font-weight: 500;
   }
   .links a.btn:hover { opacity: .88; }
   .theme {
@@ -199,8 +194,8 @@ const portfolioUrl = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   footer { padding-block: 48px 64px; color: var(--sub); font-size: 14px; }
   footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
   footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
-  :global(:root[data-theme="light"]) footer a { color: var(--hl); }
-  footer a:hover, :global(:root[data-theme="light"]) footer a:hover { color: var(--fg); }
+  footer a { color: var(--hl); }
+  footer a:hover { color: var(--fg); }
 
   @media (max-width: 860px) {
     .links a:not(.btn) { display: none; }

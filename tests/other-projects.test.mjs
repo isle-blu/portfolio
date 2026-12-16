@@ -18,7 +18,7 @@ test('프로젝트 카드 뒤에 케어요정 한 건과 비어 있는 GitHub �
   const cells = rows[0].querySelectorAll('td');
   assert.deepEqual(cells.map((cell) => cell.getAttribute('data-th')), labels);
   assert.deepEqual(cells.map(visibleText), [
-    '2022-04 - 2022-12',
+    '2022-04 – 2022-12',
     '케어요정',
     'Java, Spring Boot, JPA, MariaDB',
     '요양시설 검색 플랫폼. N+1을 일괄 조회로 바꿔 검색 응답 27.2초 → 0.30초',
