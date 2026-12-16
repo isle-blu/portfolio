@@ -24,8 +24,10 @@ function escapeXml(text) {
 }
 
 const mark = `
-  <rect width="32" height="32" rx="${32 * 6 / 26}" fill="${foreground}"/>
-  <text x="16" y="22" fill="${background}" font-family="${font}" font-size="16" font-weight="700" text-anchor="middle">${escapeXml(profile.name[0])}</text>`;
+  <rect width="32" height="32" rx="7.5" fill="#347cf0"/>
+  <circle cx="23.2" cy="9.2" r="2.6" fill="#f2f4f6"/>
+  <path d="M5.5 20c3.2 0 4.8-7.5 9.1-7.5 2.9 0 4.2 4.5 6.6 4.5 2.1 0 3.6 1.5 5.3 3z" fill="#f2f4f6"/>
+  <path d="M6.5 24.5c3.2-1.8 6.3-1.8 9.5 0s6.3 1.8 9.5 0" fill="none" stroke="#d5e5ff" stroke-width="2.3" stroke-linecap="round"/>`;
 
 const home = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" font-family="${font}">
   <rect width="100%" height="100%" fill="${background}"/>

@@ -18,7 +18,8 @@ const pages = [
 
 test('S6 정적 페이지 5개에 제목, 설명, 공유 메타와 아이콘 링크가 있다', () => {
   for (const [file, path, title, image, description] of pages) {
-    const head = readDistPage(file).querySelector('head');
+    const page = readDistPage(file);
+    const head = page.querySelector('head');
     const meta = (selector) => head.querySelector(`meta[${selector}]`)?.getAttribute('content');
     const og = (name) => meta(`property="og:${name}"`);
 
@@ -37,6 +38,9 @@ test('S6 정적 페이지 5개에 제목, 설명, 공유 메타와 아이콘 링
     assert.equal(meta('name="twitter:card"'), 'summary_large_image', file);
     assert.equal(head.querySelector('link[rel="icon"][type="image/svg+xml"]')?.getAttribute('href'), `${base}favicon.svg`, file);
     assert.equal(head.querySelector('link[rel="apple-touch-icon"]')?.getAttribute('href'), `${base}apple-touch-icon.png`, file);
+    const logo = page.querySelector('header .logo');
+    assert.equal(logo?.querySelector('img[alt=""]')?.getAttribute('src'), `${base}favicon.svg`, file);
+    assert.equal(visibleText(logo), '양덕관', file);
   }
 });
 
@@ -50,6 +54,8 @@ test('S6 배포용 공유 이미지 4개와 아이콘의 크기가 맞다', asyn
   assert.deepEqual([touchIcon.width, touchIcon.height, touchIcon.format], [180, 180, 'png']);
   const favicon = readFileSync(join(distDir, 'favicon.svg'), 'utf8');
   assert.match(favicon, /viewBox="0 0 32 32"/);
+  assert.match(favicon, /<path\b/);
+  assert.doesNotMatch(favicon, /<text\b|font-family/);
 });
 
 test('S6 404 페이지 본문에서 포트폴리오 처음으로 돌아갈 수 있다', () => {

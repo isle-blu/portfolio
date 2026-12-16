@@ -80,7 +80,7 @@ const imageUrl = new URL(image, Astro.site);
     <header class="topnav">
       <nav class="wrap" aria-label="상단 메뉴">
         <a class="logo" href={portfolioUrl}>
-          <i aria-hidden="true">{profile.name[0]}</i>{profile.name}
+          <img src={`${portfolioUrl}favicon.svg`} width="26" height="26" alt="" />{profile.name}
         </a>
         <div class="links">
           <a href={`${portfolioUrl}#top`}>소개</a>
@@ -167,18 +167,7 @@ const imageUrl = new URL(image, Astro.site);
   .topnav nav { display: flex; align-items: center; justify-content: space-between; height: 60px; }
   .topnav a, footer a { text-decoration: none; }
   .logo { display: flex; align-items: center; gap: 8px; color: var(--fg); font-size: 16px; font-weight: 600; }
-  .logo i {
-    display: grid;
-    place-items: center;
-    width: 26px;
-    height: 26px;
-    border-radius: 6px;
-    color: var(--accent-fg);
-    background: var(--accent);
-    font-size: 14px;
-    font-style: normal;
-    font-weight: 700;
-  }
+  .logo img { flex: none; }
 
   .links { display: flex; align-items: center; gap: 8px; font-size: 14px; }
   .links a {
