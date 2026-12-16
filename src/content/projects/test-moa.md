@@ -1,7 +1,10 @@
 ---
 order: 2
 title: Test Moa
-repo: https://github.com/likelion-backendschool-9th/test-moa
+site: https://test-moa.newlecture.com
+repos:
+  - label: GitHub
+    url: https://github.com/likelion-backendschool-9th/test-moa
 cover:
   image: /portfolio/images/test-moa/cover.webp
   imageAlt: Test Moa 웹 홈 화면

@@ -52,6 +52,9 @@ export default { ...config, cacheDir: './.astro-cache', vite: { ...config.vite, 
   }
 
   const failures = [
+    ['S2 HTTP 서비스 주소 거부', (data) => { data.site = 'http://test-moa.newlecture.com'; }, /site/i],
+    ['S2 localhost 서비스 주소 거부', (data) => { data.site = 'https://localhost:4321'; }, /site.*localhost/i],
+    ['S2 127.0.0.1 서비스 주소 거부', (data) => { data.site = 'https://127.0.0.1'; }, /site.*127\.0\.0\.1/i],
     ['S7 트러블슈팅 키 누락', (data) => { delete data.troubleshooting; }, /troubleshooting/i],
     ['S21 항목이 130자', (data) => { data.cover.summary = '가'.repeat(130); }, /cover\.summary/i],
     ['S21 본문에 문단 존재', undefined, /body.*마크다운 본문/i, '\n프로젝트에 본문 문단을 작성했다.\n'],
@@ -78,6 +81,18 @@ export default { ...config, cacheDir: './.astro-cache', vite: { ...config.vite, 
       assert.match(output, message);
     });
   }
+
+  await t.test('S1 서비스 주소를 생략하면 서비스 링크 없이 저장소 링크를 표시한다', () => {
+    const { status, output } = build((data) => { delete data.site; });
+    assert.equal(status, 0, output);
+    const home = parse(readFileSync(join(fixture, 'dist/index.html'), 'utf8'));
+    const card = home.querySelector('[data-card="test-moa"]');
+    const cardLinks = card.querySelectorAll('a.more');
+    const detailLinks = readPage().querySelectorAll('#overview dl .project-links a');
+    assert.deepEqual(cardLinks.map((link) => link.text.trim()), ['GitHub', '상세 보기']);
+    assert.deepEqual(detailLinks.map((link) => link.text.trim()), ['GitHub']);
+    assert.ok([...cardLinks, ...detailLinks].every((link) => link.getAttribute('href')?.trim()));
+  });
 
   await t.test('그림을 생략한 상세 페이지는 글과 코드만 전체 폭에 표시한다', () => {
     const { status, output } = build((data) => {

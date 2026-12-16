@@ -1,7 +1,12 @@
 ---
 order: 1
 title: 쇼모아
-repo: https://github.com/dawn-guys/showmoa-backend
+site: https://showmoa.vercel.app
+repos:
+  - label: 백엔드
+    url: https://github.com/dawn-guys/showmoa-backend
+  - label: 프론트엔드
+    url: https://github.com/dawn-guys/showmoa-frontend
 cover:
   image: /portfolio/images/showmoa/cover.webp
   imageAlt: 쇼모아 앱의 홈, 공연 검색, 공연 상세 화면

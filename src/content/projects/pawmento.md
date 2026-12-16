@@ -1,7 +1,10 @@
 ---
 order: 3
 title: PawMento
-repo: https://github.com/likelion-backendschool-9th/pawmento
+site: https://pawmento.newlecture.com
+repos:
+  - label: GitHub
+    url: https://github.com/likelion-backendschool-9th/pawmento
 cover:
   image: /portfolio/images/pawmento/cover.webp
   imageAlt: PawMento 앱의 다이어리 캘린더, 커뮤니티, 엽서 화면
