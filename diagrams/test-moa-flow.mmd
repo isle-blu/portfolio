@@ -1,0 +1,11 @@
+sequenceDiagram
+    participant A as 보내는 사람
+    participant S as Spring 채팅 서버
+    participant DB as PostgreSQL
+    participant B as 받는 사람
+    A->>S: POST 메시지
+    S->>DB: 방 행 쓰기 잠금 · seq = lastSeq + 1 저장
+    S-->>B: 커밋 뒤 SSE message {roomKey, seq}
+    B->>S: GET messages?after={내가 받은 마지막 seq}
+    S-->>B: 빠진 메시지를 순번대로 반환
+    Note over B,S: 다시 연결되면 ready 이벤트를 계기로 같은 after 조회로 보충

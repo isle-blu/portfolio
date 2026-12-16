@@ -1,0 +1,17 @@
+flowchart LR
+    CRON["매일 새벽 스케줄러"]
+    CHANGED["① 변경분 조회 · 최근 바뀐 공연 갱신"]
+    LIST["② 전체 목록 조회"]
+    NEW["없는 공연 · insert"]
+    SLICE["오늘 요일 조각 · 상세 조회 후 update"]
+    SKIP["그 외 · 건너뜀"]
+    THROTTLE["KopisApiThrottle · 호출 간 150ms · 10회마다 5초"]
+    RETRY["차단 시 1·2·4·8·16분 재시도 · 소진 시 중단"]
+
+    CRON --> CHANGED --> LIST
+    LIST --> NEW
+    LIST -->|"hash(공연 ID) mod 7 = 오늘"| SLICE
+    LIST --> SKIP
+    CHANGED -.->|동기화의 KOPIS 호출| THROTTLE
+    SLICE -.->|동기화의 KOPIS 호출| THROTTLE
+    THROTTLE -.-> RETRY

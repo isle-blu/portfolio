@@ -35,7 +35,7 @@ const projects = defineCollection({
     features: z.array(z.object({
       title: text,
       points: items,
-      flowchart: path,
+      flowchart: path.optional(),
       snippet: z.object({
         lang: text,
         code: z.string().refine((value) => value.trim().length > 0, '코드 스니펫이 비어 있다'),
@@ -49,9 +49,16 @@ const projects = defineCollection({
       solution: text,
       result: text,
       learned: text,
-      before: path,
-      after: path,
-    }).strict()).min(2).max(3),
+      before: path.optional(),
+      after: path.optional(),
+    }).strict().superRefine(({ before, after }, context) => {
+      if ((before === undefined) === (after === undefined)) return;
+      context.addIssue({
+        code: 'custom',
+        path: [before === undefined ? 'before' : 'after'],
+        message: '전후 그림은 두 경로를 함께 지정해야 한다',
+      });
+    })).min(2).max(3),
   }).strict(),
 });
 

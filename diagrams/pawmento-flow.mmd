@@ -1,0 +1,7 @@
+flowchart LR
+    PR["PR"] --> CHECK["CI 검사 · 병합 필수 조건"]
+    CHECK -->|develop 병합| BUILD["GitHub Actions · 이미지 빌드"]
+    BUILD --> GHCR[("GHCR")]
+    GHCR --> DEPLOY["개발 서버 · 이미지 받아 재시작"]
+    DEPLOY --> HEALTH["응답 확인"]
+    PR -.->|이슈·PR 상태| NOTION["Notion 할 일 DB"]

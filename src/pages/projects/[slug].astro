@@ -78,8 +78,10 @@ const sections = [
         <article class="feature">
           <h3>{title}</h3>
           <ul>{points.map((point) => <li>{point}</li>)}</ul>
-          <div class="pair">
-            <figure><img src={flowchart} alt={`${title} 플로우차트`} /><figcaption>플로우차트</figcaption></figure>
+          <div class:list={{ pair: flowchart }}>
+            {flowchart && (
+              <figure><img src={flowchart} alt={`${title} 플로우차트`} /><figcaption>플로우차트</figcaption></figure>
+            )}
             <div>
               <pre tabindex="0"><code class={`language-${snippet.lang}`}>{snippet.code}</code></pre>
               <a href={snippet.permalink}>{snippet.permalink === repo ? 'GitHub 저장소 (코드 링크는 6단계에서 작성)' : 'GitHub에서 원본 보기'} ↗</a>
@@ -94,7 +96,7 @@ const sections = [
       {troubleshooting.map((item, index) => (
         <article class="troubleshooting" id={`troubleshooting-${index + 1}`}>
           <h3>{item.title}</h3>
-          <div class="pair">
+          <div class:list={['troubleshooting-content', { pair: item.before && item.after }]}>
             <dl>
               <dt>문제</dt><dd>{item.problem}</dd>
               <dt>원인</dt><dd>{item.cause}</dd>
@@ -102,10 +104,12 @@ const sections = [
               <dt>결과</dt><dd>{item.result}</dd>
               <dt>배운 점</dt><dd>{item.learned}</dd>
             </dl>
-            <div class="comparison">
-              <figure><img src={item.before} alt="" /><figcaption>전 (Before)</figcaption></figure>
-              <figure><img src={item.after} alt="" /><figcaption>후 (After)</figcaption></figure>
-            </div>
+            {item.before && item.after && (
+              <div class="comparison">
+                <figure><img src={item.before} alt="" /><figcaption>전 (Before)</figcaption></figure>
+                <figure><img src={item.after} alt="" /><figcaption>후 (After)</figcaption></figure>
+              </div>
+            )}
           </div>
         </article>
       ))}
@@ -143,7 +147,7 @@ const sections = [
   pre { margin: 0 0 0.5rem; min-height: 200px; overflow-x: auto; padding: 1rem; background: #2b2b2b; color: #ddd; }
   .troubleshooting { border: 1px solid #222; }
   .troubleshooting h3 { margin: 0; padding: 0.75rem 1rem; background: #e4e4e4; }
-  .troubleshooting .pair { padding: 1rem; }
+  .troubleshooting-content { padding: 1rem; }
   dl { display: grid; grid-template-columns: 5rem minmax(0, 1fr); align-content: start; margin: 0; }
   dt, dd { padding: 0.5rem 0.625rem; border-top: 1px solid #bbb; margin: 0; }
   dt { background: #f3f3f3; }
