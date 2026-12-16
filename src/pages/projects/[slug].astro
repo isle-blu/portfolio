@@ -23,7 +23,7 @@ export async function getStaticPaths() {
 }
 
 const { entry, previous, next } = Astro.props;
-const { title, cover, architecture, features, troubleshooting, site, repos } = entry.data;
+const { title, cover, demos, architecture, features, troubleshooting, site, repos } = entry.data;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const projectLinks = [
   ...(site ? [{ label: '서비스', url: site }] : []),
@@ -111,6 +111,22 @@ const steps = [
             </a>
           </div>
         </div>
+        {demos && demos.length > 0 && (
+          <div class="wrap demos">
+            <h3>시연</h3>
+            <div class="demo-grid">
+              {demos.map(({ image, still, caption, alt }) => (
+                <figure>
+                  <picture>
+                    <source media="(prefers-reduced-motion: reduce)" srcset={still} />
+                    <img src={image} width="360" height="720" alt={alt} loading="lazy" />
+                  </picture>
+                  <figcaption>{caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </section>
 
@@ -365,6 +381,11 @@ const steps = [
     background: var(--hl);
     vertical-align: -1px;
   }
+  .demos { margin-top: 32px; }
+  .demos h3 { margin-bottom: 24px; font-size: 17px; }
+  .demo-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+  .demo-grid img { border: 1px solid var(--line); border-radius: 6px; background: var(--bg2); }
+  .demo-grid figcaption { margin-top: 8px; color: var(--sub); font-size: 13px; }
   .kv { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 8px 16px; }
   .kv dt { color: var(--sub); font-size: 13px; }
   .external { display: inline-flex; align-items: center; gap: 6px; }
@@ -462,6 +483,7 @@ const steps = [
 
   @media (max-width: 860px) {
     .split, .decisions { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .demo-grid { gap: 16px; }
     .dhero { padding-block: 48px; }
     .dhero::after, .dsec::after { width: calc(100% - 40px); }
     h1 { font-size: 28px; }
@@ -480,5 +502,8 @@ const steps = [
     .steps > div:not(:last-child)::after { left: 49px; }
     .steps dd { padding-inline-start: 14px; }
     .learned { padding: 16px; border-top: 1px solid var(--line); }
+  }
+  @media (max-width: 560px) {
+    .demo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 </style>

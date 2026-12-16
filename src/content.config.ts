@@ -33,6 +33,12 @@ const projects = defineCollection({
       metricsExtra: z.array(text),
       stack: items,
     }).strict(),
+    demos: z.array(z.object({
+      image: path.startsWith('/portfolio/images/'),
+      still: path.startsWith('/portfolio/images/'),
+      caption: text,
+      alt: text,
+    }).strict()).optional(),
     architecture: z.object({
       decisions: z.array(z.object({
         title: text,

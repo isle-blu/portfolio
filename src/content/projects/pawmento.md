@@ -25,6 +25,23 @@ cover:
     - 컨텍스트 시작 80회 → 40회
     - 이슈 400여 건 상태 자동 반영
   stack: [Java, Spring Boot, PostgreSQL, Docker, GitHub Actions, JUnit5]
+demos:
+  - image: /portfolio/images/pawmento/diary-calendar.webp
+    still: /portfolio/images/pawmento/diary-calendar-still.webp
+    caption: 일기와 달력
+    alt: 일기 목록에서 일기를 열고 달력에서 날짜를 골라 그날 기록을 보는 모바일 화면
+  - image: /portfolio/images/pawmento/memory-garden.webp
+    still: /portfolio/images/pawmento/memory-garden-still.webp
+    caption: 기억의 정원
+    alt: 기억의 정원 안내를 지나 나비를 눌러 남겨 둔 기억 한 조각을 여는 모바일 화면
+  - image: /portfolio/images/pawmento/postcard.webp
+    still: /portfolio/images/pawmento/postcard-still.webp
+    caption: 기억 엽서
+    alt: 우체통에서 엽서 보관함을 열고 엽서의 그림 앞면과 편지 뒷면을 보는 모바일 화면
+  - image: /portfolio/images/pawmento/community.webp
+    still: /portfolio/images/pawmento/community-still.webp
+    caption: 커뮤니티 글
+    alt: 커뮤니티 글 목록에서 사진이 있는 글을 열어 보는 모바일 화면
 architecture:
   decisions:
     - title: API 버전 접두사는 addPathPrefix로 일괄 적용
