@@ -153,7 +153,7 @@ troubleshooting:
     problem: 각자 CI를 통과한 두 PR(#178·#181)이 합쳐진 뒤 테스트가 컨텍스트 시작 단계에서 멈춰 테스트 서버 배포도 중단
     cause: 설정이 다른 테스트 컨텍스트가 11개로 늘어 각자 연결 풀(최대 10개)을 유지해 PostgreSQL 한도 100을 넘은 것으로 추정
     solution: 캐시 수 제한은 create-drop이 공유 테이블을 지워 되돌리고, CI에서만 연결 풀을 5개로 제한(최대 55개)
-    result: PR #185의 CI가 통과해 같은 날 병합했고, develop 병합 시 테스트 서버 자동 배포가 다시 진행됨
+    result: 'PR #185의 CI가 통과해 같은 날 병합했고, develop 병합 시 테스트 서버 자동 배포가 다시 진행됨'
     learned: 테스트가 쓰는 DB 연결 수는 풀 크기에 동시에 유지되는 컨텍스트 수를 곱해서 봐야 함
     before: /portfolio/diagrams/test-moa-before.svg
     after: /portfolio/diagrams/test-moa-after.svg

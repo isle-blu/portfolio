@@ -135,7 +135,7 @@ troubleshooting:
     before: /portfolio/diagrams/pawmento-before.svg
     after: /portfolio/diagrams/pawmento-after.svg
   - title: 가짜 첨부 id가 다른 테스트의 사진 정리를 막은 문제
-    problem: 바꾸지 않은 일기 첨부 동시성 테스트 하나가 PR #808의 CI에서 같은 줄로 두 번 연속 실패
+    problem: '바꾸지 않은 일기 첨부 동시성 테스트 하나가 PR #808의 CI에서 같은 줄로 두 번 연속 실패'
     cause: 글 테스트가 넣은 가짜 자산 id가 공유 DB에서 다른 테스트의 진짜 자산 id와 겹쳐, 사진이 참조 중으로 보여 정리를 건너뜀
     solution: 가짜 자산 id를 음수 -(postId * 10 + order)로 바꿔 양수인 진짜 id와 겹칠 수 없게 함
     result: 테스트 한 줄 수정 뒤 CI 백엔드 테스트 통과

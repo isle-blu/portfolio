@@ -35,6 +35,16 @@ test('기술 스택은 4묶음에 13개 스킬을 각각 한 번씩 보여 준�
   ]);
 });
 
+test('상세 페이지의 문제해결 문구에 PR 번호와 뒤 문장이 남아 있다', () => {
+  for (const [slug, phrase] of [
+    ['test-moa', 'PR #185의 CI가 통과해'],
+    ['pawmento', 'PR #808의 CI에서'],
+  ]) {
+    const section = readDistPage(`projects/${slug}/index.html`).querySelector('#troubleshooting');
+    assert.ok(visibleText(section).includes(phrase), `${slug} 상세 페이지에 "${phrase}" 문구가 없다`);
+  }
+});
+
 test('모든 공개 HTML의 상단 메뉴에 블로그와 포트폴리오 링크가 있다', () => {
   const pages = listDistFiles().filter((file) => file.toLowerCase().endsWith('.html'));
   assert.ok(pages.length > 0, 'dist/에 검사할 HTML 페이지가 없다');
