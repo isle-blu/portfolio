@@ -5,10 +5,12 @@ import OtherProjects from '../components/OtherProjects.astro';
 import Profile from '../components/Profile.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import Skills from '../components/Skills.astro';
+import { profile } from '../data/profile';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const description = `${projects.map(({ data }) => data.title).join(', ')}의 설계와 문제해결을 담은 ${profile.role} ${profile.name}의 포트폴리오입니다.`;
 ---
-<Base>
+<Base title={`${profile.name} | 백엔드 개발자 포트폴리오`} {description}>
   <main>
     <Profile />
     <Skills />

@@ -9,6 +9,7 @@
     "test": "node --test 'tests/**/*.test.mjs'",
     "check:placeholders": "node scripts/check-placeholders.mjs",
     "images": "node scripts/import-images.mjs",
+    "og": "node scripts/make-og.mjs",
     "erd": "npm run erd:showmoa && npm run erd:test-moa && npm run erd:pawmento",
     "erd:showmoa": "node scripts/extract-erd.mjs \"${PORTFOLIO_SOURCE_ROOT:-../..}/career/sources/showmoa-backend\" diagrams/showmoa-erd.mmd --keys-only",
     "erd:test-moa": "node scripts/extract-erd.mjs \"${PORTFOLIO_SOURCE_ROOT:-../..}/career/sources/test-moa\" diagrams/test-moa-erd.mmd --include User,Project,Recruitment,Register,TestItem,Feedback,CreditLedger,CreditWallet,ChatRoom,ChatParticipant,ChatMessage --keys-only",

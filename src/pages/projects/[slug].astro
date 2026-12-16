@@ -1,6 +1,7 @@
 ---
 import { getCollection, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import { profile } from '../../data/profile';
 
 type ProjectEntry = CollectionEntry<'projects'>;
 interface Props {
@@ -46,7 +47,7 @@ const steps = [
   { key: 'result', label: '결과' },
 ] as const;
 ---
-<Base>
+<Base title={`${title} | ${profile.name} 포트폴리오`} description={`${cover.summary} · ${cover.role}`} image={`${base}og/${entry.id}.jpg`}>
   <main class="detail">
     <section id="overview" aria-labelledby="project-title">
       <div class="dhero">
