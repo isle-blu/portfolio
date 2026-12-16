@@ -1,6 +1,6 @@
 export const profile = {
   name: '양덕관',
-  tagline: ['팀이 안심하고 자주 배포하는', '기반을 만듭니다'],
+  tagline: ['팀이 같은 기준으로', '검증하고 배포하도록', '돕습니다'],
   role: 'Java · Spring Boot 백엔드 개발자',
   photo: 'images/profile.webp',
   birthDate: '1998.10.09',

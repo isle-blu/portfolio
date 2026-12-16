@@ -6,10 +6,12 @@ test('메인 소개에 보이는 소개 문장과 필수 값이 있다', () => {
   const profile = readDistPage('index.html').querySelector('[data-section="profile"]');
   assert.ok(profile, '메인 페이지에 소개 구역이 없다');
 
+  assert.equal(visibleText(profile.querySelector('h1#profile-name')), '양덕관');
+  const tagline = profile.querySelector('p.tag');
+  assert.equal(visibleText(tagline), '팀이 같은 기준으로 검증하고 배포하도록 돕습니다');
+  assert.deepEqual(tagline.querySelectorAll('span').map(visibleText), ['팀이 같은 기준으로', '검증하고 배포하도록', '돕습니다']);
   const text = visibleText(profile);
-  for (const phrase of ['팀이 안심하고 자주 배포하는', '기반을 만듭니다', 'Java · Spring Boot 백엔드 개발자']) {
-    assert.ok(text.includes(phrase), `소개 구역에서 "${phrase}"가 보이지 않는다`);
-  }
+  assert.ok(text.includes('Java · Spring Boot 백엔드 개발자'), '소개 구역에서 직무가 보이지 않는다');
   for (const value of [
     '1998.10.09', 'deokkwan.y@gmail.com', '한양대학교', '소프트웨어마에스트로 13기',
     '멋쟁이사자처럼', 'TOPCIT LEVEL3', 'OPIC IM2',

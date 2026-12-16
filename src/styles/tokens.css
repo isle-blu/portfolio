@@ -19,7 +19,7 @@
 :root {
   color-scheme: dark;
   --bg: #0f1115;
-  --bg2: #13161b;
+  --bg2: #171b21;
   --panel: #171a20;
   --fg: #e8eaed;
   --fg2: #c9ced6;
@@ -44,7 +44,7 @@
 :root[data-theme="light"] {
   color-scheme: light;
   --bg: #ffffff;
-  --bg2: #f6f7f9;
+  --bg2: #f2f4f6;
   --panel: #ffffff;
   --fg: #111418;
   --fg2: #30363d;

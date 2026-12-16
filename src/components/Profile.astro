@@ -16,8 +16,8 @@ const { name, tagline, role, photo, email, github, blog, birthDate, education, t
       </dl>
     </div>
     <div class="intro">
-      <p class="who" id="profile-name">{name}</p>
-      <h1 class="tag">{tagline[0]}<br />{tagline[1]}</h1>
+      <h1 class="who" id="profile-name">{name}</h1>
+      <p class="tag">{tagline.map((phrase, index) => <>{index > 0 && ' '}<span>{phrase}</span></>)}</p>
       <p class="sub">{role}</p>
       <dl class="profile">
         <div>
@@ -68,17 +68,26 @@ const { name, tagline, role, photo, email, github, blog, birthDate, education, t
     border: 1px solid var(--line);
     border-radius: 6px;
   }
-  .who { margin: 0 0 12px; color: var(--hl); font-size: 15px; font-weight: 600; }
-  .tag {
-    margin: 0;
+  .who {
+    margin: 0 0 12px;
     color: var(--fg);
-    font-size: 36px;
+    font-size: 40px;
     font-weight: 650;
     line-height: 1.3;
     letter-spacing: -0.03em;
-    text-wrap: balance;
   }
-  .sub { margin: 12px 0 0; color: var(--sub); font-size: 17px; }
+  .tag {
+    margin: 0;
+    color: var(--fg);
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    word-break: keep-all;
+  }
+  .tag span { white-space: nowrap; }
+  .sub { margin: 12px 0 0; color: var(--sub); font-size: 18px; }
   dl, dd { margin: 0; }
   dd { overflow-wrap: anywhere; }
   dt { color: var(--sub); }
@@ -97,11 +106,15 @@ const { name, tagline, role, photo, email, github, blog, birthDate, education, t
   .profile dd { color: var(--fg); line-height: 1.5; }
   .profile .item, .profile small { display: block; }
   .profile .item + .item { margin-top: 8px; }
-  .profile small { color: var(--sub); font-size: 13px; }
+  .profile small { color: var(--sub); font-size: 14px; }
   .profile a { color: var(--hl); text-decoration: none; }
   .num { font-family: "Geist Mono", ui-monospace, monospace; }
 
   @media (width > 860px) {
+    .intro { display: grid; grid-template-rows: auto auto auto 1fr; align-self: stretch; }
+    .intro .profile { align-self: end; }
+    .tag { white-space: nowrap; }
+    .photo { margin-bottom: 32px; }
     .side .profile { margin-top: auto; }
     .side .profile > div { grid-template-columns: 56px minmax(0, 1fr); }
     .side .profile > div + div { border-top: 0; }
@@ -111,9 +124,9 @@ const { name, tagline, role, photo, email, github, blog, birthDate, education, t
     .hero2 > .wrap { grid-template-columns: minmax(0, 1fr); }
     .side, .intro { display: contents; }
     .photo { order: 1; width: 150px; max-width: 100%; margin-bottom: 24px; }
-    .who { order: 2; }
-    .tag { order: 3; font-size: 28px; }
-    .sub { order: 4; font-size: 15px; }
+    .who { order: 2; font-size: 32px; }
+    .tag { order: 3; font-size: 18px; }
+    .sub { order: 4; font-size: 16px; }
     .side .profile { order: 5; }
     .intro .profile { order: 6; margin-top: 0; border-top: 0; }
   }
