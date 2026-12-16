@@ -24,23 +24,67 @@ const headings = ['기간', '프로젝트명', '주요 기술', '설명', 'GitHu
 </section>
 
 <style>
-  table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
-  th, td { padding: 0.625rem 0.75rem; border: 1px solid #bbb; text-align: left; vertical-align: top; }
-  th { background: #e4e4e4; }
+  h2 {
+    margin: 0 0 32px;
+    color: var(--fg);
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-top: 1px solid var(--line2);
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  th, td {
+    padding: 14px 18px 14px 0;
+    border-top: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+  #other-projects + table thead th {
+    border-top: 0;
+    background: transparent;
+    color: var(--sub);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 24px;
+  }
+  td { color: var(--fg2); }
+  td[data-th="프로젝트명"] { color: var(--fg); font-weight: 600; }
+
+  @media (width > 720px) {
+    th:not(:first-child), td:not(:first-child) { padding-left: 18px; }
+  }
+
+  @media (max-width: 860px) {
+    h2 { margin-bottom: 24px; font-size: 22px; }
+  }
 
   @media (max-width: 720px) {
     thead { display: none; }
     table, tbody, tr { display: block; width: 100%; }
-    tr { border: 1px solid #222; }
+    table { border: 0; }
+    tr { padding-block: 14px; border: 1px solid var(--line); }
     td {
       display: grid;
       grid-template-columns: 5rem minmax(0, 1fr);
       gap: 0.5rem;
+      padding: 0.625rem 0.75rem;
       border: 0;
-      border-top: 1px solid #bbb;
       overflow-wrap: anywhere;
     }
-    td:first-child { border-top: 0; }
-    td::before { content: attr(data-th); color: #666; }
+    td[data-th="기간"] { font-family: "Geist Mono", ui-monospace, monospace; }
+    td::before {
+      content: attr(data-th);
+      color: var(--sub);
+      font-family: "Geist", "Pretendard Variable", system-ui, sans-serif;
+      font-weight: 400;
+    }
   }
 </style>
