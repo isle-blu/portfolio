@@ -3,7 +3,7 @@ import test from 'node:test';
 import { readDistPage, visibleText } from './lib/html.mjs';
 
 const slugs = ['showmoa', 'test-moa', 'pawmento'];
-const fields = ['image', 'summary', 'period', 'team', 'role', 'features', 'metric', 'troubleshooting', 'stack'];
+const fields = ['summary', 'period', 'team', 'role', 'image', 'features', 'metric', 'troubleshooting', 'stack'];
 const sections = ['overview', 'architecture', 'features', 'troubleshooting'];
 
 test('메인 프로젝트 카드 3개가 같은 표지 항목을 순서대로 표시한다', () => {

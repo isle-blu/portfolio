@@ -3,8 +3,8 @@ order: 2
 title: Test Moa
 repo: https://github.com/likelion-backendschool-9th/test-moa
 cover:
-  image: /portfolio/images/test-moa/home-mockup.webp
-  imageAlt: 테스트 둘러보기 버튼과 보상이 표시된 테스트 카드 목록이 있는 Test Moa 홈 화면
+  image: /portfolio/images/test-moa/cover.webp
+  imageAlt: Test Moa 웹 홈 화면
   summary: 개발자·테스터 연결 피드백 플랫폼
   period: 2026-10 - 2026-11
   team: 5인

@@ -3,8 +3,8 @@ order: 3
 title: PawMento
 repo: https://github.com/likelion-backendschool-9th/pawmento
 cover:
-  image: /portfolio/images/pawmento/pawmento.webp
-  imageAlt: PawMento 로고와 반려견 사진, 오늘의 질문 및 다이어리 메뉴가 있는 모바일 홈 화면
+  image: /portfolio/images/pawmento/cover.webp
+  imageAlt: PawMento 앱의 다이어리 캘린더, 커뮤니티, 엽서 화면
   summary: 반려동물 추억 기록 플랫폼
   period: 2026-11 - 2026-12
   team: 5인

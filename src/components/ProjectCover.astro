@@ -56,9 +56,9 @@ const Heading = detail ? 'h1' : 'h3';
   dd { overflow-wrap: anywhere; }
   dd ul { margin: 0; padding-inline-start: 1.125rem; }
   [data-field="metric"] { background: #e4e4e4; padding: 0.25rem 0.5rem; }
-  [data-field="troubleshooting"] { background: #f3f3f3; border-inline-start: 3px solid #222; padding: 0.25rem 0.5rem; }
+  [data-field="troubleshooting"] { background: #f3f3f3; border-inline-start: 3px solid var(--line2); padding: 0.25rem 0.5rem; }
   .stack { display: flex; flex-wrap: wrap; gap: 0.375rem; list-style: none; padding: 0; }
-  .stack li { border: 1px solid #bbb; border-radius: 1rem; padding: 0.125rem 0.5rem; font-size: 0.875rem; }
+  .stack li { border: 1px solid var(--line2); border-radius: 1rem; padding: 0.125rem 0.5rem; font-size: 0.875rem; }
 
   @media (max-width: 720px) {
     .cover, .detail { grid-template-columns: minmax(0, 1fr); }
