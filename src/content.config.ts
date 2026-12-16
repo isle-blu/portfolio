@@ -33,6 +33,7 @@ const projects = defineCollection({
       metricsExtra: z.array(text),
       stack: items,
     }).strict(),
+    demoLayout: z.enum(['mobile', 'web']).default('mobile'),
     demos: z.array(z.object({
       image: path.startsWith('/portfolio/images/'),
       still: path.startsWith('/portfolio/images/'),

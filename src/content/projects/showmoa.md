@@ -29,6 +29,23 @@ cover:
     - 공연 약 5,000건·극장 약 1,000곳 동기화
     - 일 재조회 5~6분
   stack: [Java, Spring Boot, PostgreSQL, Docker, Grafana]
+demos:
+  - image: /portfolio/images/showmoa/demo-home.webp
+    still: /portfolio/images/showmoa/demo-home-still.webp
+    caption: 홈 인기 순위와 장르
+    alt: 홈에서 인기 공연 순위를 보고 장르 탭을 뮤지컬, 콘서트로 바꿔 보는 모바일 화면
+  - image: /portfolio/images/showmoa/demo-detail.webp
+    still: /portfolio/images/showmoa/demo-detail-still.webp
+    caption: 공연 상세
+    alt: 공연 상세에서 포스터와 공연 기간·시간, 출연진, 공연장 주소를 보는 모바일 화면
+  - image: /portfolio/images/showmoa/demo-search.webp
+    still: /portfolio/images/showmoa/demo-search-still.webp
+    caption: 공연 검색
+    alt: 검색창에 뮤지컬을 입력해 결과 목록을 보고 공연 상세로 들어가는 모바일 화면
+  - image: /portfolio/images/showmoa/demo-map.webp
+    still: /portfolio/images/showmoa/demo-map-still.webp
+    caption: 공연장 지도
+    alt: 대학로 지도에서 공연장 핀을 보고 아래 목록에서 공연을 확인하는 모바일 화면
 architecture:
   decisions:
     - title: 전체 재검증 대신 요일별 1/7 재검증

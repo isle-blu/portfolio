@@ -23,6 +23,24 @@ cover:
     - 자동 배포 파이프라인 착수 4일 내 구축
     - 채팅 테스트 100여 개
   stack: [Java, Spring Boot, PostgreSQL, Docker, GitHub Actions, Nginx, JUnit5]
+demoLayout: web
+demos:
+  - image: /portfolio/images/test-moa/demo-browse.webp
+    still: /portfolio/images/test-moa/demo-browse-still.webp
+    caption: 모집 글 둘러보기
+    alt: 홈의 테스트 모집 목록을 내려 보다가 북로그 모집 글을 열어 보상과 테스트 항목을 보는 웹 화면
+  - image: /portfolio/images/test-moa/demo-feedback.webp
+    still: /portfolio/images/test-moa/demo-feedback-still.webp
+    caption: 피드백 쓰기
+    alt: 참여 중인 테스트를 열고 테스트 항목에 피드백을 입력하는 웹 화면
+  - image: /portfolio/images/test-moa/demo-chat.webp
+    still: /portfolio/images/test-moa/demo-chat-still.webp
+    caption: 실시간 채팅
+    alt: 채팅함에서 북로그 대화방을 열고 개발자에게 메시지를 보내는 웹 화면
+  - image: /portfolio/images/test-moa/demo-developer.webp
+    still: /portfolio/images/test-moa/demo-developer-still.webp
+    caption: 개발자 프로젝트 관리
+    alt: 개발자 계정으로 내 프로젝트 현황과 모집 글 관리를 보는 웹 화면
 architecture:
   decisions:
     - title: WebSocket 대신 SSE
