@@ -275,7 +275,7 @@ const steps = [
   img { display: block; width: 100%; height: auto; }
   .num { font-variant-numeric: tabular-nums; }
 
-  .dhero { padding-block: 80px; background: var(--glow); border-bottom: 1px solid var(--line); }
+  .dhero { background: var(--glow); }
   .back { display: inline-flex; margin-bottom: 28px; color: var(--sub); font-size: 14px; }
   .back:hover { color: var(--fg); }
   .dgrid { margin-top: 24px; align-items: center; }
@@ -313,8 +313,28 @@ const steps = [
   .tabs a[href="#troubleshooting"] { color: var(--hl); }
   .tabs a:focus-visible { outline-offset: -2px; }
 
-  .dsec { padding-block: 80px; border-bottom: 1px solid var(--line); }
+  .dhero, .dsec { position: relative; padding-block: 80px; }
+  .dhero::after, .dsec::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    width: min(1016px, 100% - 64px);
+    height: 1px;
+    background: var(--line2);
+  }
   .dsec h2 { margin-bottom: 32px; font-size: 28px; letter-spacing: -0.02em; }
+  :global(:root[data-theme="light"]) .dsec h2::before {
+    content: "";
+    display: inline-block;
+    width: 4px;
+    height: .8em;
+    margin-right: 10px;
+    border-radius: 2px;
+    background: var(--hl);
+    vertical-align: -1px;
+  }
   .kv { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 8px 16px; }
   .kv dt { color: var(--sub); font-size: 13px; }
   .external { display: inline-flex; align-items: center; gap: 6px; }
@@ -330,6 +350,11 @@ const steps = [
     list-style: none;
   }
   .chips li { padding: 1px 9px; border: 1px solid var(--line2); border-radius: 6px; background: var(--bg2); font-size: 13px; }
+  :global(:root[data-theme="light"]) .chips li {
+    background: var(--hl-soft);
+    border-color: var(--hl-line);
+    color: var(--hl);
+  }
   .metric, .tslink { display: flex; gap: 16px; padding-block: 14px; border-top: 1px solid var(--line); }
   .metric { align-items: flex-start; gap: 12px; }
   .metric svg { margin-top: 3px; color: var(--hl); }
@@ -413,6 +438,7 @@ const steps = [
   @media (max-width: 860px) {
     .split, .decisions { grid-template-columns: minmax(0, 1fr); gap: 24px; }
     .dhero { padding-block: 48px; }
+    .dhero::after, .dsec::after { width: calc(100% - 40px); }
     h1 { font-size: 28px; }
     .sum { font-size: 15px; }
     .tabs .wrap { gap: 20px; }

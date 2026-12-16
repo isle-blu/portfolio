@@ -57,6 +57,22 @@ import { profile } from '../data/profile';
     font-size: 13px;
     line-height: 1.7;
   }
+  :global(:root[data-theme="light"]) h3 { color: var(--hl); }
+  :global(:root[data-theme="light"]) .chips li {
+    background: var(--hl-soft);
+    border-color: var(--hl-line);
+    color: var(--hl);
+  }
+  :global(:root[data-theme="light"]) h2::before {
+    content: "";
+    display: inline-block;
+    width: 4px;
+    height: .8em;
+    margin-right: 10px;
+    border-radius: 2px;
+    background: var(--hl);
+    vertical-align: -1px;
+  }
 
   @media (max-width: 860px) {
     h2 { margin-bottom: 24px; font-size: 22px; }

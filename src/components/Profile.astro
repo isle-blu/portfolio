@@ -7,7 +7,7 @@ const { name, tagline, role, photo, email, github, blog, birthDate, education, t
 <section class="hero2" id="top" data-section="profile" aria-labelledby="profile-name">
   <div class="wrap">
     <div class="side">
-      <img class="photo" src={`${base}${photo}`} width="640" height="640" alt={`${name} 프로필 사진`} />
+      <img class="photo" src={`${base}${photo}`} width="354" height="472" alt={`${name} 프로필 사진`} />
       <dl class="profile">
         <div><dt>이메일</dt><dd><a href={`mailto:${email}`}>{email}</a></dd></div>
         <div><dt>GitHub</dt><dd><a href={github}>{github.replace('https://', '')}</a></dd></div>
@@ -57,13 +57,13 @@ const { name, tagline, role, photo, email, github, blog, birthDate, education, t
     column-gap: 32px;
     align-items: start;
   }
-  .side { grid-column: span 4; }
-  .intro { grid-column: span 8; }
+  .side { grid-column: span 3; display: flex; flex-direction: column; align-self: stretch; }
+  .intro { grid-column: span 9; }
   .photo {
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 1;
+    aspect-ratio: 3 / 4;
     object-fit: cover;
     border: 1px solid var(--line);
     border-radius: 6px;
@@ -101,11 +101,19 @@ const { name, tagline, role, photo, email, github, blog, birthDate, education, t
   .profile a { text-decoration: none; }
   .profile a:hover { color: var(--hl); }
   .num { font-family: "Geist Mono", ui-monospace, monospace; }
+  :global(:root[data-theme="light"]) .who,
+  :global(:root[data-theme="light"]) .profile a { color: var(--hl); }
+
+  @media (width > 860px) {
+    .side .profile { margin-top: auto; }
+    .side .profile > div { grid-template-columns: 56px minmax(0, 1fr); }
+    .side .profile > div + div { border-top: 0; }
+  }
 
   @media (max-width: 860px) {
     .hero2 > .wrap { grid-template-columns: minmax(0, 1fr); }
     .side, .intro { display: contents; }
-    .photo { order: 1; width: 160px; max-width: 100%; margin-bottom: 24px; }
+    .photo { order: 1; width: 150px; max-width: 100%; margin-bottom: 24px; }
     .who { order: 2; }
     .tag { order: 3; font-size: 28px; }
     .sub { order: 4; font-size: 15px; }

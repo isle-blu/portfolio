@@ -174,6 +174,11 @@ const portfolioUrl = import.meta.env.BASE_URL.replace(/\/?$/, '/');
     background: var(--accent);
     font-weight: 500;
   }
+  :global(:root[data-theme="light"]) .links a.btn {
+    background: var(--hl);
+    color: #fff;
+    border-color: var(--hl);
+  }
   .links a.btn:hover { opacity: .88; }
   .theme {
     display: grid;
@@ -194,7 +199,8 @@ const portfolioUrl = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   footer { padding-block: 48px 64px; color: var(--sub); font-size: 14px; }
   footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
   footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
-  footer a:hover { color: var(--fg); }
+  :global(:root[data-theme="light"]) footer a { color: var(--hl); }
+  footer a:hover, :global(:root[data-theme="light"]) footer a:hover { color: var(--fg); }
 
   @media (max-width: 860px) {
     .links a:not(.btn) { display: none; }

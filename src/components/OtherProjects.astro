@@ -32,6 +32,16 @@ const headings = ['기간', '프로젝트명', '주요 기술', '설명', 'GitHu
     line-height: 1.2;
     letter-spacing: -0.02em;
   }
+  :global(:root[data-theme="light"]) h2::before {
+    content: "";
+    display: inline-block;
+    width: 4px;
+    height: .8em;
+    margin-right: 10px;
+    border-radius: 2px;
+    background: var(--hl);
+    vertical-align: -1px;
+  }
   table {
     width: 100%;
     border-collapse: separate;

@@ -141,6 +141,12 @@ const detailHref = `${base}projects/${entry.id}/`;
   }
   .more { display: inline-flex; flex: none; align-items: center; gap: 6px; color: var(--fg); font-size: 14px; font-weight: 500; }
   .more:hover { text-decoration: underline; text-underline-offset: 4px; }
+  :global(:root[data-theme="light"]) .meta .num { color: var(--hl); }
+  :global(:root[data-theme="light"]) .chips li {
+    background: var(--hl-soft);
+    border-color: var(--hl-line);
+    color: var(--hl);
+  }
 
   @media (max-width: 860px) {
     .pcard { padding-block: 40px; }
