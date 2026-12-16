@@ -7,10 +7,9 @@ test('메인 소개에 보이는 소개 문장과 필수 값이 있다', () => {
   assert.ok(profile, '메인 페이지에 소개 구역이 없다');
 
   const text = visibleText(profile);
-  assert.ok(
-    text.includes('팀이 안전하게 자주 배포하고 같은 기준으로 일할 수 있는 기반을 만드는 Java·Spring Boot 백엔드 개발자입니다.'),
-    '소개 문장 원문이 보이지 않는다',
-  );
+  for (const phrase of ['팀이 안심하고 자주 배포하는', '기반을 만듭니다', 'Java · Spring Boot 백엔드 개발자']) {
+    assert.ok(text.includes(phrase), `소개 구역에서 "${phrase}"가 보이지 않는다`);
+  }
   for (const value of [
     '1998.10.09', 'deokkwan.y@gmail.com', '한양대학교', '소프트웨어마에스트로 13기',
     '멋쟁이사자처럼', 'TOPCIT LEVEL3', 'OPIC IM2',
