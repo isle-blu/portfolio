@@ -106,26 +106,17 @@ const portfolioUrl = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   .wrap { max-width: 1080px; margin: 0 auto; padding-inline: 32px; }
 
   #top, #skills, #projects { scroll-margin-top: 120px; }
-  .topnav + [data-jump] { top: 61px; }
 
   /* 기존 본문의 밝은 배경과 보조 글자색은 어두운 화면에서 테마 변수로 맞춘다. */
   :root:not([data-theme="light"]) :is(
     [data-section="profile"] .block,
-    [data-section="other-projects"] th,
-    #overview [data-field="metric"],
-    #overview [data-field="troubleshooting"],
-    [data-jump],
-    [data-jump] .jump-links a:last-child,
-    #architecture .decision,
-    #troubleshooting .troubleshooting h3,
-    #troubleshooting dt
+    [data-section="other-projects"] th
   ) {
     background: var(--panel);
   }
 
   :root:not([data-theme="light"]) :is(
-    main dt,
-    main figcaption,
+    [data-section="profile"] dt,
     [data-section="profile"] .block span
   ),
   :root:not([data-theme="light"]) [data-section="other-projects"] td::before {
@@ -202,7 +193,7 @@ const portfolioUrl = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
   footer { padding-block: 48px 64px; color: var(--sub); font-size: 14px; }
   footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
-  footer nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
   footer a:hover { color: var(--fg); }
 
   @media (max-width: 860px) {

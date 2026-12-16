@@ -1,7 +1,6 @@
 ---
 import { getCollection, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import ProjectCover from '../../components/ProjectCover.astro';
 
 type ProjectEntry = CollectionEntry<'projects'>;
 interface Props {
@@ -24,7 +23,7 @@ export async function getStaticPaths() {
 }
 
 const { entry, previous, next } = Astro.props;
-const { architecture, features, troubleshooting, repo } = entry.data;
+const { title, cover, architecture, features, troubleshooting, repo } = entry.data;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const sections = [
   { id: 'overview', title: '소개' },
@@ -32,133 +31,399 @@ const sections = [
   { id: 'features', title: '핵심 기능 구현' },
   { id: 'troubleshooting', title: '문제해결 및 성장' },
 ];
+const diagrams = [
+  { src: architecture.diagram, alt: '시스템 아키텍처 다이어그램', caption: '시스템 아키텍처 · 누르면 원본 크기로 열림' },
+  { src: architecture.erd, alt: 'ERD', caption: 'ERD · 누르면 원본 크기로 열림' },
+];
+const steps = [
+  { key: 'problem', label: '문제' },
+  { key: 'cause', label: '원인' },
+  { key: 'solution', label: '해결' },
+  { key: 'result', label: '결과' },
+] as const;
 ---
 <Base>
-  <nav data-jump aria-label="구역 바로가기">
-    <div class="wrap jump-links">
-      {sections.map(({ id, title }) => <a href={`#${id}`}>{title}</a>)}
-    </div>
-  </nav>
-
-  <main class="wrap">
-    <section id="overview" aria-labelledby="overview-title">
-      <h2 id="overview-title">소개</h2>
-      <ProjectCover project={entry.data} troubleshootingHref="#troubleshooting-1" detail />
-    </section>
-
-    <section id="architecture">
-      <h2>기술선택 및 아키텍처</h2>
-      <div class="decisions">
-        {architecture.decisions.map(({ title, points }) => (
-          <div class="decision">
-            <h3>{title}</h3>
-            <ul>{points.map((point) => <li>{point}</li>)}</ul>
-          </div>
-        ))}
-      </div>
-      <div class="architecture-figures">
-        <figure>
-          <a href={architecture.diagram} target="_blank" rel="noopener">
-            <img src={architecture.diagram} alt="시스템 아키텍처 다이어그램" />
-          </a>
-          <figcaption>시스템 아키텍처 · 누르면 원본 크기로 열림</figcaption>
-        </figure>
-        <figure class="erd">
-          <a href={architecture.erd} target="_blank" rel="noopener">
-            <img src={architecture.erd} alt="ERD" />
-          </a>
-          <figcaption>ERD · 누르면 원본 크기로 열림</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section id="features">
-      <h2>핵심 기능 구현</h2>
-      {features.map(({ title, points, flowchart, snippet }) => (
-        <article class="feature">
-          <h3>{title}</h3>
-          <ul>{points.map((point) => <li>{point}</li>)}</ul>
-          <div class:list={{ pair: flowchart }}>
-            {flowchart && (
-              <figure><img src={flowchart} alt={`${title} 플로우차트`} /><figcaption>플로우차트</figcaption></figure>
-            )}
-            <div>
-              <pre tabindex="0"><code class={`language-${snippet.lang}`}>{snippet.code}</code></pre>
-              <a href={snippet.permalink}>{snippet.permalink === repo ? 'GitHub 저장소 (코드 링크는 6단계에서 작성)' : 'GitHub에서 원본 보기'} ↗</a>
+  <main class="detail">
+    <section id="overview" aria-labelledby="project-title">
+      <div class="dhero">
+        <div class="wrap">
+          <a class="back" href={`${base}#projects`}>← 프로젝트</a>
+          <div class="dgrid split">
+            <div class="dtext">
+              <h1 id="project-title">{title}</h1>
+              <p class="sum">{cover.summary}</p>
+              <p class="dmeta"><span class="num">{cover.period}</span>{' · '}{cover.team}{' · '}{cover.role}</p>
+            </div>
+            <div class="shot">
+              <img data-field="image" src={cover.image} alt={cover.imageAlt} width="1600" height="1000" />
             </div>
           </div>
-        </article>
-      ))}
+        </div>
+      </div>
+
+      <div class="dsec overview-section">
+        <div class="wrap overview split">
+          <div>
+            <dl class="kv">
+              <dt>기간</dt><dd class="num">{cover.period}</dd>
+              <dt>팀 · 역할</dt><dd>{cover.team}{' · '}{cover.role}</dd>
+              <dt>핵심 기능</dt>
+              <dd><ul>{cover.features.map((feature) => <li>{feature}</li>)}</ul></dd>
+              <dt>저장소</dt>
+              <dd>
+                <a class="external repo" href={repo}>
+                  GitHub
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                    <path d="M4.5 2.5h5v5M9.5 2.5l-7 7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+                  </svg>
+                </a>
+              </dd>
+            </dl>
+            <ul class="chips">{cover.stack.map((skill) => <li>{skill}</li>)}</ul>
+          </div>
+          <div>
+            <div class="metric" data-field="metric">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M2 13.5h12M4 11V8M7.33 11V5M10.67 11V7M14 11V3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+              <div>
+                <small>대표 수치</small>
+                <strong>{cover.metric}</strong>
+                {cover.metricsExtra.length > 0 && <small class="metrics-extra">{cover.metricsExtra.join(' · ')}</small>}
+              </div>
+            </div>
+            <a class="tslink" data-field="troubleshooting" href="#troubleshooting-1">
+              <div>
+                <small>대표 문제해결</small>
+                <span>{troubleshooting[0].title}</span>
+              </div>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section id="troubleshooting">
-      <h2>문제해결 및 성장</h2>
-      {troubleshooting.map((item, index) => (
-        <article class="troubleshooting" id={`troubleshooting-${index + 1}`}>
-          <h3>{item.title}</h3>
-          <div class:list={['troubleshooting-content', { pair: item.before && item.after }]}>
-            <dl>
-              <dt>문제</dt><dd>{item.problem}</dd>
-              <dt>원인</dt><dd>{item.cause}</dd>
-              <dt>해결</dt><dd>{item.solution}</dd>
-              <dt>결과</dt><dd>{item.result}</dd>
-              <dt>배운 점</dt><dd>{item.learned}</dd>
-            </dl>
+    <nav class="tabs" data-jump aria-label="구역 바로가기">
+      <div class="wrap">
+        {sections.map(({ id, title }, index) => (
+          <a href={`#${id}`} aria-current={index === 0 ? 'true' : undefined}>{title}</a>
+        ))}
+      </div>
+    </nav>
+
+    <section class="dsec" id="architecture">
+      <div class="wrap">
+        <h2>기술선택 및 아키텍처</h2>
+        <div class="decisions">
+          {architecture.decisions.map(({ title, points }) => (
+            <div class="decision">
+              <h3>{title}</h3>
+              <ul>{points.map((point) => <li>{point}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+        <div class="figs2 split">
+          {diagrams.map(({ src, alt, caption }) => (
+            <figure class="fig">
+              <a href={src} target="_blank" rel="noopener"><img src={src} alt={alt} /></a>
+              <figcaption>{caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="dsec" id="features">
+      <div class="wrap">
+        <h2>핵심 기능 구현</h2>
+        {features.map(({ title, points, flowchart, snippet }) => (
+          <article class:list={['feat', 'split', { pair: flowchart }]}>
+            <div>
+              <h3>{title}</h3>
+              <ul>{points.map((point) => <li>{point}</li>)}</ul>
+              {flowchart && (
+                <figure class="fig">
+                  <div class="diagram"><img src={flowchart} alt={`${title} 플로우차트`} /></div>
+                  <figcaption>플로우차트</figcaption>
+                </figure>
+              )}
+            </div>
+            <div class="code">
+              <div class="bar">
+                <span>{snippet.lang}</span>
+                <a class="external" href={snippet.permalink}>
+                  GitHub에서 보기
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                    <path d="M4.5 2.5h5v5M9.5 2.5l-7 7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+                  </svg>
+                </a>
+              </div>
+              <pre tabindex="0"><code class={`language-${snippet.lang}`}>{snippet.code}</code></pre>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="dsec" id="troubleshooting">
+      <div class="wrap">
+        <h2>문제해결 및 성장</h2>
+        {troubleshooting.map((item, index) => (
+          <article class="tsitem" id={`troubleshooting-${index + 1}`}>
+            <header class="ts-heading">
+              <span class="number">{index + 1}</span>
+              <h3>{item.title}</h3>
+            </header>
+            <div class="split">
+              <dl class="steps">
+                {steps.map(({ key, label }) => (
+                  <div><dt>{label}</dt><dd>{item[key]}</dd></div>
+                ))}
+              </dl>
+              <dl class="learned">
+                <dt>
+                  <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M6 13.5h4M6.5 11.5h3M8 1.5a4.5 4.5 0 0 0-2.6 8.2c.4.3.6.7.6 1.2v.6h4v-.6c0-.5.2-.9.6-1.2A4.5 4.5 0 0 0 8 1.5Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" />
+                  </svg>
+                  배운 점
+                </dt>
+                <dd>{item.learned}</dd>
+              </dl>
+            </div>
             {item.before && item.after && (
               <div class="comparison">
-                <figure><img src={item.before} alt="" /><figcaption>전 (Before)</figcaption></figure>
-                <figure><img src={item.after} alt="" /><figcaption>후 (After)</figcaption></figure>
+                <figure><img src={item.before} alt="" /><figcaption>전</figcaption></figure>
+                <figure><img src={item.after} alt="" /><figcaption>후</figcaption></figure>
               </div>
             )}
-          </div>
-        </article>
-      ))}
-    </section>
+          </article>
+        ))}
 
-    <div class="adjacent">
-      {previous ? <a href={`${base}projects/${previous.id}/`}>← 이전 프로젝트: {previous.data.title}</a> : <a href={base}>← 전체 프로젝트</a>}
-      {next ? <a href={`${base}projects/${next.id}/`}>다음 프로젝트: {next.data.title} →</a> : <a href={base}>전체 프로젝트 →</a>}
-    </div>
+        <nav class="adj split">
+          <a href={previous ? `${base}projects/${previous.id}/` : `${base}#projects`}>
+            <small>{previous ? '← 이전 프로젝트' : '←'}</small>
+            <strong>{previous?.data.title ?? '전체 프로젝트'}</strong>
+          </a>
+          <a href={next ? `${base}projects/${next.id}/` : `${base}#projects`}>
+            <small>{next ? '다음 프로젝트 →' : '→'}</small>
+            <strong>{next?.data.title ?? '전체 프로젝트'}</strong>
+          </a>
+        </nav>
+      </div>
+    </section>
   </main>
 </Base>
 
+<script is:inline>
+  (() => {
+    const tabs = document.querySelector('[data-jump]');
+    const links = [...tabs.querySelectorAll('a')];
+    const sections = links.map((link) => document.getElementById(link.hash.slice(1)));
+
+    const update = () => {
+      const marker = parseFloat(getComputedStyle(tabs).top) + tabs.offsetHeight + 24;
+      let active = 0;
+      sections.forEach((section, index) => {
+        if (section.getBoundingClientRect().top <= marker) active = index;
+      });
+      links.forEach((link, index) => {
+        if (index === active) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
+      });
+    };
+
+    addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', update);
+    addEventListener('pageshow', update);
+    update();
+  })();
+</script>
+
 <style>
-  [data-jump] { position: sticky; top: 52px; z-index: 1; background: #fff; border-bottom: 1px solid #bbb; }
-  .jump-links { display: flex; gap: 0.5rem; padding-block: 0.5rem; }
-  .jump-links a { padding: 0.25rem 0.625rem; border: 1px solid #bbb; text-decoration: none; font-size: 0.875rem; }
-  .jump-links a:last-child { border-color: #222; background: #e4e4e4; }
+  .detail {
+    --header-height: 61px;
+    --tabs-height: 56px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows:
+      [hero] auto [tabs] var(--tabs-height) [summary] auto
+      [architecture] auto [features] auto [troubleshooting] auto [end];
+  }
 
-  section, .troubleshooting { scroll-margin-top: 104px; }
-  section { padding-block: 3rem; border-bottom: 1px dashed #bbb; }
-  h2, h3 { margin: 0 0 1rem; }
-  ul { padding-inline-start: 1.125rem; }
-  figure { margin: 0; }
-  figcaption { color: #666; font-size: 0.875rem; }
+  /* 소개 구역 안에서 히어로와 개요를 탭의 양쪽 행에 배치한다. */
+  .detail > section { grid-column: 1; }
+  #overview {
+    display: grid;
+    grid-row: hero / architecture;
+    grid-template-rows: subgrid;
+  }
+  .dhero { grid-row: 1; }
+  .overview-section { grid-row: 3; }
+  #architecture { grid-row: architecture; }
+  #features { grid-row: features; }
+  #troubleshooting { grid-row: troubleshooting; }
+
+  section, .tsitem { scroll-margin-top: calc(var(--header-height) + var(--tabs-height) + 16px); }
+  .split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+  h1, h2, h3 { margin: 0; color: var(--fg); font-weight: 600; }
+  a { text-decoration: none; }
+  figure, dl, dd { margin: 0; }
+  ul { margin: 0; padding-inline-start: 18px; }
   img { display: block; width: 100%; height: auto; }
-  .architecture-figures { display: grid; gap: 1rem; }
-  .architecture-figures a { display: block; }
-  .erd img { max-height: 720px; object-fit: contain; }
+  .num { font-variant-numeric: tabular-nums; }
 
-  .decisions, .pair { display: grid; gap: 1rem; }
-  .decisions { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 1.5rem; }
-  .decision { padding: 1rem; background: #f3f3f3; border: 1px solid #bbb; }
-  .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .feature + .feature, .troubleshooting + .troubleshooting { margin-top: 1.5rem; }
-  pre { margin: 0 0 0.5rem; min-height: 200px; overflow-x: auto; padding: 1rem; background: #2b2b2b; color: #ddd; }
-  .troubleshooting { border: 1px solid #222; }
-  .troubleshooting h3 { margin: 0; padding: 0.75rem 1rem; background: #e4e4e4; }
-  .troubleshooting-content { padding: 1rem; }
-  dl { display: grid; grid-template-columns: 5rem minmax(0, 1fr); align-content: start; margin: 0; }
-  dt, dd { padding: 0.5rem 0.625rem; border-top: 1px solid #bbb; margin: 0; }
-  dt { background: #f3f3f3; }
-  .comparison { display: grid; gap: 0.5rem; }
-  .adjacent { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding-block: 2rem; }
+  .dhero { padding-block: 80px; background: var(--glow); border-bottom: 1px solid var(--line); }
+  .back { display: inline-flex; margin-bottom: 28px; color: var(--sub); font-size: 14px; }
+  .back:hover { color: var(--fg); }
+  .dgrid { margin-top: 24px; align-items: center; }
+  h1 { font-size: 36px; letter-spacing: -0.03em; line-height: 1.3; }
+  .sum { margin: 12px 0 0; color: var(--sub); font-size: 17px; }
+  .dmeta { margin: 16px 0 0; color: var(--sub); font-size: 14px; }
+  .shot { aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid var(--line); border-radius: 6px; background: var(--bg2); }
+  .shot img { height: 100%; object-fit: cover; }
 
-  @media (max-width: 720px) {
-    .jump-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.375rem; }
-    .jump-links a { text-align: center; }
-    section, .troubleshooting { scroll-margin-top: 140px; }
-    section { padding-block: 2rem; }
-    .decisions, .pair { grid-template-columns: minmax(0, 1fr); }
+  /* 탭은 개요부터 마지막 구역까지 이어지는 그리드 영역 안에서 붙는다. */
+  .tabs {
+    grid-column: 1;
+    grid-row: tabs / end;
+    align-self: start;
+    position: sticky;
+    top: var(--header-height);
+    z-index: 9;
+    height: var(--tabs-height);
+    border-block: 1px solid var(--line);
+    background: var(--nav);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+  .tabs .wrap { display: flex; gap: 24px; height: 100%; overflow-x: auto; scrollbar-width: none; }
+  .tabs a {
+    display: flex;
+    align-items: center;
+    flex: none;
+    border-bottom: 2px solid transparent;
+    color: var(--sub);
+    font-size: 14px;
+  }
+  .tabs a:hover, .tabs a[aria-current="true"] { color: var(--fg); }
+  .tabs a[aria-current="true"] { border-color: currentColor; }
+  .tabs a[href="#troubleshooting"] { color: var(--hl); }
+  .tabs a:focus-visible { outline-offset: -2px; }
+
+  .dsec { padding-block: 80px; border-bottom: 1px solid var(--line); }
+  .dsec h2 { margin-bottom: 32px; font-size: 28px; letter-spacing: -0.02em; }
+  .kv { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 8px 16px; }
+  .kv dt { color: var(--sub); font-size: 13px; }
+  .external { display: inline-flex; align-items: center; gap: 6px; }
+  .external svg, .metric svg, .tslink svg { flex: none; }
+  .repo { color: var(--fg); font-size: 14px; font-weight: 500; }
+  .external:hover { color: var(--fg); text-decoration: underline; text-underline-offset: 4px; }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 20px;
+    padding: 0;
+    list-style: none;
+  }
+  .chips li { padding: 1px 9px; border: 1px solid var(--line2); border-radius: 6px; background: var(--bg2); font-size: 13px; }
+  .metric, .tslink { display: flex; gap: 16px; padding-block: 14px; border-top: 1px solid var(--line); }
+  .metric { align-items: flex-start; gap: 12px; }
+  .metric svg { margin-top: 3px; color: var(--hl); }
+  .metric small, .tslink small { display: block; color: var(--sub); font-size: 13px; }
+  .metric small { margin-bottom: 2px; }
+  .metric strong { display: block; color: var(--fg); font-weight: 600; line-height: 1.5; }
+  .metric .metrics-extra { margin-top: 6px; }
+  .tslink { justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); }
+  .tslink small, .tslink svg, .tslink:hover span { color: var(--hl); }
+  .tslink small { margin-bottom: 2px; font-weight: 600; }
+  .tslink span { color: var(--fg); font-weight: 500; line-height: 1.5; }
+
+  .decisions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; border-top: 1px solid var(--line); }
+  .decision { padding-top: 24px; }
+  .decision h3 { margin-bottom: 8px; font-size: 17px; line-height: 1.45; letter-spacing: -0.01em; }
+  .decision li + li, .feat li + li { margin-top: 4px; }
+  .figs2 { margin-top: 32px; }
+  .fig { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
+  .fig > a, .diagram { display: grid; place-items: center; padding: 24px; background: var(--diagram); }
+  .fig > a { flex: 1; }
+  .fig img { max-height: 640px; object-fit: contain; }
+  .fig figcaption { padding: 10px 16px; border-top: 1px solid var(--line); color: var(--sub); font-size: 13px; }
+
+  .feat { padding-block: 40px; }
+  .feat:first-of-type { padding-top: 0; }
+  .feat + .feat { border-top: 1px solid var(--line); }
+  .feat h3, .ts-heading h3 { font-size: 22px; letter-spacing: -0.02em; }
+  .feat h3 { margin-bottom: 16px; }
+  .feat.pair .fig { margin-top: 20px; }
+  .code { min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 6px; background: var(--code); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 14px; border-bottom: 1px solid var(--line); color: var(--sub); font-size: 13px; }
+  .bar > span { font-family: "Geist Mono", ui-monospace, monospace; overflow-wrap: anywhere; }
+  .bar .external { flex: none; }
+  pre { margin: 0; padding: 16px 18px; overflow-x: auto; color: var(--code-fg); font-size: 13px; line-height: 1.65; }
+  pre:focus-visible { outline-offset: -2px; }
+
+  .tsitem { border-top: 1px solid var(--line); }
+  .ts-heading { display: flex; align-items: center; gap: 14px; padding: 32px 0 16px; }
+  .ts-heading h3 { line-height: 1.4; }
+  .number {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--hl-line);
+    border-radius: 6px;
+    background: var(--hl-soft);
+    color: var(--hl);
+    font: 600 13px/1 "Geist Mono", monospace;
+  }
+  .steps { padding-bottom: 32px; }
+  .steps > div { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 16px; padding-bottom: 16px; }
+  .steps > div::before { content: ""; position: absolute; top: 9px; left: 52px; width: 7px; height: 7px; border-radius: 50%; background: var(--line2); }
+  .steps > div:not(:last-child)::after { content: ""; position: absolute; top: 20px; bottom: 2px; left: 55px; border-left: 1px solid var(--line); }
+  .steps dt { color: var(--sub); font-size: 13px; font-weight: 500; }
+  .steps dd { padding-inline-start: 18px; }
+  .learned { align-self: start; margin-bottom: 32px; padding: 24px; border-radius: 6px; background: var(--bg2); }
+  .learned dt { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 8px; color: var(--hl); font-size: 13px; font-weight: 600; }
+  .learned dd { color: var(--fg); font-weight: 500; line-height: 1.65; }
+  .comparison {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    margin-bottom: 32px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--diagram);
+  }
+  .comparison figure { padding: 18px 24px; }
+  .comparison figure + figure { border-top: 1px solid var(--line); }
+  .comparison figcaption { margin-top: 8px; color: var(--sub); font-size: 13px; }
+
+  .adj { padding-top: 48px; }
+  .adj a { padding: 16px 24px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
+  .adj a:hover { border-color: var(--line2); }
+  .adj small { display: block; color: var(--sub); font-size: 13px; }
+  .adj strong { color: var(--fg); font-weight: 600; }
+  .adj a:last-child { text-align: right; }
+
+  @media (max-width: 860px) {
+    .split, .decisions { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .dhero { padding-block: 48px; }
+    h1 { font-size: 28px; }
+    .sum { font-size: 15px; }
+    .tabs .wrap { gap: 20px; }
+    .dsec { padding-block: 56px; }
+    .dsec h2 { margin-bottom: 24px; font-size: 22px; }
+    .feat h3, .ts-heading h3 { font-size: 17px; }
+    .ts-heading { align-items: flex-start; }
+    .steps > div { grid-template-columns: 40px minmax(0, 1fr); }
+    .steps > div::before { left: 46px; }
+    .steps > div:not(:last-child)::after { left: 49px; }
+    .steps dd { padding-inline-start: 14px; }
+    .learned { padding: 16px; border-top: 1px solid var(--line); }
   }
 </style>
