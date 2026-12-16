@@ -1,7 +1,7 @@
 ---
 import { profile } from '../data/profile';
 ---
-<section id="profile" data-section="profile" aria-labelledby="profile-name">
+<section id="top" data-section="profile" aria-labelledby="profile-name">
   <div class="summary">
     <div class="photo" aria-hidden="true"></div>
     <div>
@@ -40,7 +40,7 @@ import { profile } from '../data/profile';
       <h2>어학</h2>
       <div>{profile.language.name} <span>{profile.language.date}</span></div>
     </div>
-    <div class="block stack">
+    <div class="block stack" id="skills">
       <h2>기술 스택</h2>
       <dl data-profile-stack>
         {profile.skills.map(({ area, names }) => (

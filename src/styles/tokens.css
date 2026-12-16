@@ -1,0 +1,63 @@
+@import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
+
+@font-face {
+  font-family: "Geist";
+  src: url("../../node_modules/geist/dist/fonts/geist-sans/Geist-Variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("../../node_modules/geist/dist/fonts/geist-mono/GeistMono-Variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #08090a;
+  --bg2: #0d0e10;
+  --panel: #111214;
+  --fg: #f7f8f8;
+  --fg2: #d0d6e0;
+  --sub: #8a8f98;
+  --line: rgb(255 255 255 / 8%);
+  --line2: rgb(255 255 255 / 14%);
+  --accent: #f7f8f8;
+  --accent-fg: #08090a;
+  --hl: #9ea6ff;
+  --hl-soft: rgb(113 124 255 / 10%);
+  --hl-line: rgb(113 124 255 / 32%);
+  --code: #0d0e10;
+  --code-fg: #d6dbe3;
+  --shadow: 0 0 0 1px rgb(255 255 255 / 6%), 0 20px 48px -20px rgb(0 0 0 / 70%);
+  --glow: radial-gradient(60% 50% at 50% 0%, rgb(113 124 255 / 16%), transparent 70%);
+  --nav: rgb(8 9 10 / 72%);
+  --diagram: #f4f5f7;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --bg2: #fafafa;
+  --panel: #ffffff;
+  --fg: #0a0a0a;
+  --fg2: #3f3f46;
+  --sub: #71717a;
+  --line: #ebebeb;
+  --line2: #dcdcdc;
+  --accent: #0a0a0a;
+  --accent-fg: #fff;
+  --hl: #0b6bcb;
+  --hl-soft: #eef5fd;
+  --hl-line: #cfe2f7;
+  --code: #fafafa;
+  --code-fg: #24292f;
+  --shadow: 0 1px 2px rgb(0 0 0 / 4%), 0 8px 24px -12px rgb(0 0 0 / 12%);
+  --glow: none;
+  --nav: rgb(255 255 255 / 80%);
+  --diagram: #fff;
+}

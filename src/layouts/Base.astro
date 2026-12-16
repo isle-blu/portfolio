@@ -1,6 +1,7 @@
 ---
 import { execFileSync } from 'node:child_process';
 import { profile } from '../data/profile';
+import '../styles/tokens.css';
 
 let buildSha = process.env.GITHUB_SHA;
 if (!buildSha) {
@@ -23,38 +24,187 @@ const portfolioUrl = import.meta.env.BASE_URL.replace(/\/?$/, '/');
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="build-sha" content={buildSha} />
     <title>포트폴리오</title>
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        root.dataset.theme = 'dark';
+        try {
+          if (localStorage.getItem('pf-theme') === 'light') root.dataset.theme = 'light';
+        } catch {
+          // 저장소를 사용할 수 없어도 현재 페이지의 테마는 바꿀 수 있다.
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+          const button = document.querySelector('.topnav button.theme');
+          button.setAttribute('aria-pressed', String(root.dataset.theme === 'light'));
+          button.addEventListener('click', () => {
+            const light = root.dataset.theme !== 'light';
+            root.dataset.theme = light ? 'light' : 'dark';
+            button.setAttribute('aria-pressed', String(light));
+            try {
+              localStorage.setItem('pf-theme', root.dataset.theme);
+            } catch {
+              // 저장에 실패해도 현재 페이지에는 선택한 테마를 적용한다.
+            }
+          });
+        });
+      })();
+    </script>
   </head>
   <body>
-    <nav aria-label="상단 메뉴">
-      <div class="wrap menu">
-        <strong>{profile.name}</strong>
+    <header class="topnav">
+      <nav class="wrap" aria-label="상단 메뉴">
+        <a class="logo" href={portfolioUrl}>
+          <i aria-hidden="true">{profile.name[0]}</i>{profile.name}
+        </a>
         <div class="links">
-          <a href={portfolioUrl}>포트폴리오</a>
+          <a href={`${portfolioUrl}#top`}>소개</a>
+          <a href={`${portfolioUrl}#skills`}>기술</a>
+          <a href={`${portfolioUrl}#projects`}>프로젝트</a>
           <a href={profile.blog}>블로그</a>
-          <a href={profile.github}>GitHub</a>
+          <a class="btn" href={profile.github}>GitHub</a>
+          <button class="theme" type="button" aria-label="밝은 화면과 어두운 화면 전환" aria-pressed="false">
+            <svg class="moon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
+            </svg>
+            <svg class="sun" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.4" />
+              <path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+            </svg>
+          </button>
         </div>
-      </div>
-    </nav>
+      </nav>
+    </header>
     <slot />
-    <footer class="wrap">
-      <span>{profile.name}</span>
-      <a href={`mailto:${profile.email}`}>{profile.email}</a>
-      <a href={profile.github}>GitHub</a>
-      <a href={profile.blog}>블로그</a>
+    <footer>
+      <div class="wrap">
+        <span>© {profile.name}</span>
+        <nav>
+          <a href={`mailto:${profile.email}`}>{profile.email}</a>
+          <a href={profile.github}>GitHub</a>
+          <a href={profile.blog}>블로그</a>
+        </nav>
+      </div>
     </footer>
   </body>
 </html>
 
 <style is:global>
   * { box-sizing: border-box; }
-  body { margin: 0; color: #222; background: #fff; font: 15px/1.5 system-ui, sans-serif; }
+  html { -webkit-font-smoothing: antialiased; }
+  body {
+    margin: 0;
+    color: var(--fg2);
+    background: var(--bg);
+    font: 15px/1.7 "Geist", "Pretendard Variable", system-ui, sans-serif;
+  }
   a { color: inherit; }
-  .wrap { max-width: 1040px; margin: 0 auto; padding-inline: 1.5rem; }
+  pre, code { font-family: "Geist Mono", "Pretendard Variable", ui-monospace, Menlo, monospace; }
+  ::selection { background: var(--hl); color: var(--bg); }
+  :focus-visible { outline: 2px solid var(--hl); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding-inline: 32px; }
+
+  #top, #skills, #projects { scroll-margin-top: 120px; }
+  .topnav + [data-jump] { top: 61px; }
+
+  /* 기존 본문의 밝은 배경과 보조 글자색은 어두운 화면에서 테마 변수로 맞춘다. */
+  :root:not([data-theme="light"]) :is(
+    [data-section="profile"] .block,
+    [data-section="other-projects"] th,
+    [data-field="metric"],
+    [data-field="troubleshooting"],
+    [data-jump],
+    [data-jump] .jump-links a:last-child,
+    #architecture .decision,
+    #troubleshooting .troubleshooting h3,
+    #troubleshooting dt
+  ) {
+    background: var(--panel);
+  }
+
+  :root:not([data-theme="light"]) :is(
+    main dt,
+    main figcaption,
+    [data-section="profile"] .block span
+  ),
+  :root:not([data-theme="light"]) [data-section="other-projects"] td::before {
+    color: var(--sub);
+  }
+
+  @media (max-width: 860px) {
+    .wrap { padding-inline: 20px; }
+    #top, #skills, #projects { scroll-margin-top: 110px; }
+  }
 </style>
 
 <style>
-  nav { position: sticky; top: 0; z-index: 1; border-bottom: 1px solid #bbb; background: #f3f3f3; }
-  .menu, .links, footer { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
-  .menu { min-height: 52px; justify-content: space-between; padding-block: 0.5rem; }
-  footer { padding-block: 1.5rem 3rem; border-top: 1px solid #bbb; color: #666; font-size: 0.875rem; }
+  .topnav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--nav);
+    border-bottom: 1px solid var(--line);
+    -webkit-backdrop-filter: saturate(180%) blur(14px);
+    backdrop-filter: saturate(180%) blur(14px);
+  }
+  .topnav nav { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .topnav a, footer a { text-decoration: none; }
+  .logo { display: flex; align-items: center; gap: 8px; color: var(--fg); font-size: 15px; font-weight: 600; }
+  .logo i {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    color: var(--accent-fg);
+    background: var(--accent);
+    font-size: 13px;
+    font-style: normal;
+    font-weight: 700;
+  }
+
+  .links { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+  .links a {
+    padding: 8px;
+    border-radius: 6px;
+    color: var(--sub);
+    transition: color .15s, background .15s;
+  }
+  .links a:hover { color: var(--fg); background: var(--bg2); }
+  .links a.btn {
+    display: inline-flex;
+    align-items: center;
+    height: 32px;
+    margin-left: 8px;
+    padding: 0 16px;
+    border: 1px solid var(--line2);
+    color: var(--accent-fg);
+    background: var(--accent);
+    font-weight: 500;
+  }
+  .links a.btn:hover { opacity: .88; }
+  .theme {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border-radius: 6px;
+    border: 1px solid var(--line2);
+    background: transparent;
+    color: var(--sub);
+    cursor: pointer;
+  }
+  .theme:hover { color: var(--fg); border-color: var(--sub); }
+  .theme .sun, :global(:root[data-theme="light"]) .theme .moon { display: none; }
+  :global(:root[data-theme="light"]) .theme .sun { display: block; }
+
+  footer { padding-block: 48px 64px; color: var(--sub); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+  footer a:hover { color: var(--fg); }
+
+  @media (max-width: 860px) {
+    .links a:not(.btn) { display: none; }
+  }
 </style>
